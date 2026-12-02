@@ -157,4 +157,9 @@ window.STONEHIVE_TEXTES.en = {
   chron_8_texte: '3 dwarves die: Thorbek Greybeard: infected wound, no hospital bed, Thrana Roundbelly: hunger, no food left, Vigra Darklantern: hunger, no food left.',
   chron_9_date: 'Winter, day 11 · year 4',
   chron_9_texte: 'The last adult dwarf dies: the fortress has fallen.',
+
+  // the “under construction” window, shown on every visit (js/chantier.js)
+  chantier_titre: 'Site under construction',
+  chantier_texte: 'This site is still under construction: things may change.',
+  chantier_ok: 'OK',
 };

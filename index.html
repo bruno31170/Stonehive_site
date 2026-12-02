@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="style/etages.css">
   <link rel="stylesheet" href="style/strates.css">
   <link rel="stylesheet" href="style/survol.css">
+  <link rel="stylesheet" href="style/chantier.css">
   <!-- SITE10 : dit tout de suite à style/strates.css que js/strates.js chargera les roches en descendant (sinon elles seraient toutes demandées d'emblée) -->
   <script>if ('IntersectionObserver' in window) document.documentElement.className += ' js-strates';</script>
 </head>
@@ -354,6 +355,16 @@
     <p class="titre-jeu" data-t="pied_titre"></p>
   </footer>
 
+  <!-- La fenêtre « site en construction » : ouverte à chaque visite par js/chantier.js, en français et en anglais ; sans JavaScript, rien ne s'affiche -->
+  <dialog class="chantier bois rivets" aria-labelledby="chantier-titre">
+    <div class="chantier-page page-parchemin">
+      <h2 id="chantier-titre" class="chantier-titre" data-t="chantier_titre"></h2>
+      <p class="chantier-texte" data-t="chantier_texte"></p>
+      <p class="chantier-autre" data-chantier-autre></p>
+    </div>
+    <form method="dialog"><button type="submit" class="plaque chantier-ok" data-t="chantier_ok" autofocus></button></form>
+  </dialog>
+
   <script src="textes/fr.js"></script>
   <script src="textes/en.js"></script>
   <script src="js/liens.js"></script>
@@ -366,5 +377,6 @@
   <script src="js/nains.js"></script>
   <script src="js/strates.js"></script>
   <script src="js/survol.js"></script>
+  <script src="js/chantier.js"></script>
 </body>
 </html>

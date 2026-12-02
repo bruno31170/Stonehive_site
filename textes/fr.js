@@ -157,4 +157,9 @@ window.STONEHIVE_TEXTES.fr = {
   chron_8_texte: '3 nains meurent : Thorbek Barbe-grise (plaie infectée : aucun lit de soin), Thrana Ventre-rond (faim : plus de nourriture), Vigra Lanterne-sombre (faim : plus de nourriture).',
   chron_9_date: 'Hiver, jour 11 · an 4',
   chron_9_texte: 'Le dernier nain adulte meurt : la forteresse est perdue.',
+
+  // la fenêtre « site en construction », montrée à chaque visite (js/chantier.js)
+  chantier_titre: 'Site en construction',
+  chantier_texte: 'Ce site est encore en cours de construction : des remaniements sont possibles.',
+  chantier_ok: 'OK',
 };
