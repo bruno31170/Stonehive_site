@@ -1,0 +1,48 @@
+# CE DÉPÔT EST PUBLIC : tout ce qui y entre est visible de tous, pour toujours.
+# Il ne contient que le site. Tout le reste reste sur l'ordinateur, ignoré ici.
+
+# Notes de travail, outils de fabrication et réglages locaux (jamais publics)
+docs/
+outils/
+prive/
+CLAUDE.local.md
+.claude/
+video/avant-*/
+
+# Secrets et identifiants : jamais dans ce dépôt
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*credentials*
+*secret*
+*.token
+
+# Fichiers de travail et de système
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.log
+*.tmp
+*.bak
+*.orig
+*.psd
+*.kra
+*.xcf
+*.blend
+*.wav
+*.ogg
+*.flac
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+.vscode/
+.idea/

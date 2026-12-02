@@ -1,0 +1,370 @@
+<!doctype html>
+<!-- Le site de Stonehive : une page, deux langues. La page EST la montagne (SITE05) : on arrive au sommet, défiler c'est descendre,
+     chaque partie est un étage. Les textes viennent de textes/fr.js et textes/en.js (data-t) ; seuls le titre et la description
+     de <head> sont recopiés ici en français, pour les aperçus de partage (qui ne lisent pas le JavaScript). -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stonehive: Kingdom of a Thousand Beards — une colonie de nains sous la montagne</title>
+  <meta name="description" data-t-content="page_description" content="Commencez avec 10 nains. Finissez avec 10 000. Un jeu de colonie de nains sous la montagne, pour Windows et Linux. À venir sur Steam.">
+  <meta name="theme-color" content="#0d0b0a">
+  <!-- l'aperçu quand on partage le lien (SITE03) ; adresses complètes depuis la mise en ligne (SITE04) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Stonehive">
+  <meta property="og:title" data-t-content="page_titre" content="Stonehive: Kingdom of a Thousand Beards — une colonie de nains sous la montagne">
+  <meta property="og:description" data-t-content="page_description" content="Commencez avec 10 nains. Finissez avec 10 000. Un jeu de colonie de nains sous la montagne, pour Windows et Linux. À venir sur Steam.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://stonehivegame.com/">
+  <meta property="og:image" content="https://stonehivegame.com/images/apercu.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" data-t-content="apercu_alt" content="Stonehive : la montagne en coupe, ses salles et ses nains, sous l’enseigne du jeu">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icone-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icone-192.png">
+  <link rel="apple-touch-icon" href="images/icone-180.png">
+  <link rel="stylesheet" href="style/couleurs.css">
+  <link rel="stylesheet" href="style/page.css">
+  <link rel="stylesheet" href="style/etages.css">
+  <link rel="stylesheet" href="style/strates.css">
+  <link rel="stylesheet" href="style/survol.css">
+  <!-- SITE10 : dit tout de suite à style/strates.css que js/strates.js chargera les roches en descendant (sinon elles seraient toutes demandées d'emblée) -->
+  <script>if ('IntersectionObserver' in window) document.documentElement.className += ' js-strates';</script>
+</head>
+<body>
+
+  <div class="outils-haut">
+    <!-- SITE07 : la musique de taverne du jeu. Coupée par défaut, téléchargée seulement au clic (js/musique.js) ; sans JavaScript, le bouton reste caché -->
+    <button type="button" class="plaque musique" data-musique aria-pressed="false" data-t-aria="musique_jouer" data-t-title="musique_jouer" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.2 20 2v13.3a3.2 3.2 0 1 1-2-3V6.6l-7 1.4v9.3a3.2 3.2 0 1 1-2-3z"/><path class="barre" d="M3 3l18 18"/></svg>
+    </button>
+    <nav class="langues" data-t-aria="langue_choix">
+      <button type="button" class="plaque" data-langue="fr" data-t-aria="langue_fr" lang="fr">FR</button>
+      <button type="button" class="plaque" data-langue="en" data-t-aria="langue_en" lang="en">EN</button>
+    </nav>
+  </div>
+
+  <!-- La jauge de profondeur et le compteur de nains (js/descente.js) : décor, les titres des étages disent déjà où l'on est -->
+  <aside class="jauge" aria-hidden="true">
+    <div class="jauge-rail">
+      <span class="jauge-cran" data-t="etage_0"></span>
+      <span class="jauge-cran" data-t="etage_1"></span>
+      <span class="jauge-cran" data-t="etage_2"></span>
+      <span class="jauge-cran" data-t="etage_3"></span>
+      <span class="jauge-cran" data-t="etage_4"></span>
+      <span class="jauge-cran" data-t="etage_5"></span>
+      <i class="jauge-curseur"></i>
+    </div>
+    <p class="compteur"><b id="compteur">10</b> <span data-t="compteur_nains"></span><span class="roche-nom" id="roche-nom"></span></p>
+  </aside>
+
+  <!-- Le sommet : la montagne en coupe, vivante (neige, torches, fumée) -->
+  <header class="etage sommet" data-etage="0">
+    <div class="sommet-fond">
+      <div class="sommet-image">
+        <img src="images/montagne.webp" srcset="images/montagne-petite.webp 860w, images/montagne.webp 1376w" sizes="(max-width: 640px) 220vw, 100vw" width="1376" height="768" data-t-alt="entree_fond_alt" alt="">
+        <i class="lueur" style="--x:51.7%;--y:46.6%;--t:13%"></i>
+        <i class="lueur" style="--x:61.7%;--y:79%;--t:10%"></i>
+        <i class="lueur" style="--x:22.5%;--y:62.5%;--t:6%"></i>
+        <i class="lueur" style="--x:51.9%;--y:23.2%;--t:6%"></i>
+        <i class="lueur" style="--x:43.3%;--y:30.7%;--t:5%"></i>
+        <i class="lueur" style="--x:67.4%;--y:41.7%;--t:5%"></i>
+        <i class="lueur" style="--x:34.6%;--y:42.3%;--t:5%"></i>
+        <i class="lueur or" style="--x:77.2%;--y:57.3%;--t:8%"></i>
+        <i class="lueur lave" style="--x:90%;--y:95%;--t:22%"></i>
+        <i class="fumee" style="--x:71.4%;--y:33.5%"></i>
+      </div>
+      <canvas class="neige"></canvas>
+      <!-- SITE07 : les salles qui répondent, posées sur l'image par js/montagne.js (tracés : js/zones.js) -->
+      <div class="sommet-zones"></div>
+    </div>
+    <h1 class="cache" data-t="entree_titre"></h1>
+    <img class="logo" src="images/logo.webp" width="960" height="288" data-t-alt="entree_logo_alt" alt="">
+    <p class="sous-titre" data-t="sous_titre"></p>
+    <div class="sommet-bas">
+      <p class="accroche"><span data-t="accroche_1"></span> <span data-t="accroche_2"></span></p>
+      <p class="steam-petit" data-t="steam_avenir"></p>
+      <a class="descendre" href="#salles"><span data-t="descendre"></span><i></i></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="galerie" data-roche="terre" aria-hidden="true"><canvas class="nains" data-nains="10"></canvas></div>
+
+    <!-- Étage −1 : les salles. Le jeu en trois phrases, et la boucle filmée dans le jeu, encadrée comme une fenêtre sur le fort -->
+    <section class="etage salles" id="salles" data-etage="1" aria-labelledby="t-resume">
+      <!-- SITE10 : la roche de cet étage (style/strates.css) -->
+      <div class="roches" data-roche="terre" aria-hidden="true">
+        <i class="strate" data-roche="gres" style="--haut:9%;--dx:0px"></i>
+        <i class="strate b" data-roche="calcaire" style="--haut:64%;--dx:-340px"></i>
+      </div>
+      <header class="tete"><p class="niveau"><span>−1</span> <span data-t="etage_1"></span></p>
+        <h2 class="enseigne" id="t-resume" data-t="resume_titre"></h2></header>
+      <div class="resume">
+        <p data-t="resume_1"></p>
+        <p data-t="resume_2"></p>
+        <p data-t="resume_3"></p>
+      </div>
+      <figure class="fenetre">
+        <div class="fenetre-vue" id="boucle">
+          <!-- js/boucle.js pose la boucle muette par-dessus cette image fixe (sa première image) -->
+          <img src="images/boucle.webp" width="1280" height="720" loading="lazy" data-t-alt="boucle_alt" alt="">
+        </div>
+        <img class="fenetre-cadre" src="images/porte-cadre.webp" width="1024" height="572" loading="lazy" alt="">
+        <i class="lueur" style="--x:17.2%;--y:40%;--t:9%"></i>
+        <i class="lueur" style="--x:82.6%;--y:40%;--t:9%"></i>
+        <figcaption data-t="boucle_legende"></figcaption>
+      </figure>
+      <!-- SITE08 : le fort qui grandit, le même étage −1 du même fort à cinq stades (10 → 2 000 nains, le nombre de la partie en plaque) -->
+      <figure class="grandir">
+        <div class="point-image" data-boucle="grandir"><img src="images/vitrine/grandir.webp" width="960" height="540" loading="lazy" data-t-alt="grandir_alt" alt=""></div>
+        <figcaption data-t="grandir_legende"></figcaption>
+      </figure>
+      <!-- SITE07 : le rappel de la musique, à l'étage de la taverne (la salle « taverne » de l'entrée descend ici) -->
+      <p class="taverne" id="taverne">
+        <button type="button" class="plaque musique" data-musique aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.2 20 2v13.3a3.2 3.2 0 1 1-2-3V6.6l-7 1.4v9.3a3.2 3.2 0 1 1-2-3z"/><path class="barre" d="M3 3l18 18"/></svg>
+          <span data-t="musique_taverne"></span>
+        </button>
+        <span class="taverne-note" data-t="musique_note"></span>
+      </p>
+      <!-- SITE08 : le nain suivi, Kazra Mèche-d'or, une vraie naine du fort vitrine (scène 1 sur 5 : outils/vitrine/suivre.mjs) -->
+      <aside class="suivi" data-scene="taverne">
+        <img class="suivi-scene" src="images/suivi/taverne.webp" width="480" height="270" loading="lazy" data-t-alt="suivi_1_alt" alt="">
+        <div class="suivi-texte">
+          <p class="suivi-chapeau" data-t="suivi_chapeau"></p>
+          <p class="suivi-nom"><img class="suivi-portrait" src="images/suivi/portrait.webp" width="128" height="128" loading="lazy" alt=""><b data-t="suivi_nom"></b></p>
+          <p data-t="suivi_1"></p>
+        </div>
+      </aside>
+    </section>
+
+    <div class="galerie" data-roche="calcaire" aria-hidden="true"><canvas class="nains" data-nains="40"></canvas></div>
+
+    <!-- Étage −2 : les ateliers. Ce que vous faites : six boucles muettes filmées dans le jeu (SITE06, outils/vitrine/) -->
+    <section class="etage ateliers" id="ateliers" data-etage="2" aria-labelledby="t-faire">
+      <!-- SITE10 : la roche de cet étage (style/strates.css) -->
+      <div class="roches" data-roche="calcaire" aria-hidden="true">
+        <i class="strate" data-roche="ardoise" style="--haut:54%;--dx:-520px"></i>
+        <i class="filon" data-filon="cuivre" style="--x:5%;--y:9%"></i>
+        <i class="filon retourne" data-filon="houille" style="--x:96%;--y:20%"></i>
+        <i class="filon retourne" data-filon="etain" style="--x:3%;--y:33%"></i>
+        <i class="filon" data-filon="fer" style="--x:95%;--y:45%"></i>
+        <i class="filon retourne" data-filon="cuivre" style="--x:93%;--y:6%"></i>
+        <i class="filon" data-filon="fer" style="--x:4%;--y:66%"></i>
+        <i class="filon retourne" data-filon="argent" style="--x:96%;--y:78%"></i>
+        <i class="filon retourne" data-filon="cuivre" style="--x:6%;--y:91%"></i>
+      </div>
+      <header class="tete"><p class="niveau"><span>−2</span> <span data-t="etage_2"></span></p>
+        <h2 class="enseigne" id="t-faire" data-t="faire_titre"></h2></header>
+
+      <article class="point">
+        <div class="point-image cadre" data-boucle="creuser"><img src="images/vitrine/creuser.webp" width="960" height="540" loading="lazy" data-t-alt="faire_1_alt" alt=""></div>
+        <div class="point-texte"><h3 data-t="faire_1_titre"></h3><p data-t="faire_1_texte"></p></div>
+      </article>
+      <article class="point">
+        <div class="point-image cadre" data-boucle="nains"><img src="images/vitrine/nains.webp" width="960" height="540" loading="lazy" data-t-alt="faire_2_alt" alt=""></div>
+        <div class="point-texte"><h3 data-t="faire_2_titre"></h3><p data-t="faire_2_texte"></p></div>
+      </article>
+      <article class="point">
+        <div class="point-image cadre" data-boucle="siege"><img src="images/vitrine/siege.webp" width="960" height="540" loading="lazy" data-t-alt="faire_3_alt" alt=""></div>
+        <div class="point-texte"><h3 data-t="faire_3_titre"></h3><p data-t="faire_3_texte"></p></div>
+      </article>
+      <article class="point">
+        <div class="point-image cadre" data-boucle="expedition"><img src="images/vitrine/expedition.webp" width="960" height="540" loading="lazy" data-t-alt="faire_4_alt" alt=""></div>
+        <div class="point-texte"><h3 data-t="faire_4_titre"></h3><p data-t="faire_4_texte"></p></div>
+      </article>
+      <article class="point">
+        <div class="point-image cadre" data-boucle="monde"><img src="images/vitrine/monde.webp" width="960" height="540" loading="lazy" data-t-alt="faire_5_alt" alt=""></div>
+        <div class="point-texte"><h3 data-t="faire_5_titre"></h3><p data-t="faire_5_texte"></p></div>
+      </article>
+      <article class="point">
+        <div class="point-image cadre" data-boucle="montagne"><img src="images/vitrine/montagne.webp" width="960" height="540" loading="lazy" data-t-alt="faire_6_alt" alt=""></div>
+        <div class="point-texte"><h3 data-t="faire_6_titre"></h3><p data-t="faire_6_texte"></p></div>
+      </article>
+      <!-- SITE08 : le nain suivi, Kazra Mèche-d'or, une vraie naine du fort vitrine (scène 2 sur 5 : outils/vitrine/suivre.mjs) -->
+      <aside class="suivi" data-scene="atelier">
+        <img class="suivi-scene" src="images/suivi/atelier.webp" width="480" height="270" loading="lazy" data-t-alt="suivi_2_alt" alt="">
+        <div class="suivi-texte">
+          <p class="suivi-nom"><img class="suivi-portrait" src="images/suivi/portrait.webp" width="128" height="128" loading="lazy" alt=""><b data-t="suivi_nom"></b></p>
+          <p data-t="suivi_2"></p>
+        </div>
+      </aside>
+    </section>
+
+    <div class="galerie" data-roche="ardoise" aria-hidden="true"><canvas class="nains" data-nains="120"></canvas></div>
+
+    <!-- Étage −3 : les profondeurs. Ce qui le distingue -->
+    <section class="etage profondeurs" id="profondeurs" data-etage="3" aria-labelledby="t-distingue">
+      <!-- SITE10 : la roche de cet étage (style/strates.css) -->
+      <div class="roches" data-roche="ardoise" aria-hidden="true">
+        <i class="strate b" data-roche="marbre" style="--haut:27%;--dx:-150px"></i>
+        <i class="strate" data-roche="granite" style="--haut:63%;--dx:-700px"></i>
+        <i class="filon" data-filon="argent" style="--x:4%;--y:8%"></i>
+        <i class="filon retourne" data-filon="fer" style="--x:96%;--y:15%"></i>
+        <i class="poche" data-poche="topaze" style="--x:91%;--y:5%;--d:-0.4s"></i>
+        <i class="poche" data-poche="topaze" style="--x:8%;--y:21%;--d:-2.1s"></i>
+        <i class="poche" data-poche="emeraude" style="--x:6%;--y:38%;--d:-1.2s"></i>
+        <i class="poche" data-poche="emeraude" style="--x:94%;--y:47%;--d:-3.0s"></i>
+        <i class="poche" data-poche="saphir" style="--x:90%;--y:58%;--d:-0.2s"></i>
+        <i class="filon" data-filon="argent" style="--x:95%;--y:76%"></i>
+        <i class="filon retourne" data-filon="or" style="--x:4%;--y:84%"></i>
+        <i class="poche" data-poche="saphir" style="--x:9%;--y:70%;--d:-2.5s"></i>
+        <i class="poche" data-poche="saphir" style="--x:92%;--y:93%;--d:-1.6s"></i>
+      </div>
+      <header class="tete"><p class="niveau"><span>−3</span> <span data-t="etage_3"></span></p>
+        <h2 class="enseigne" id="t-distingue" data-t="distingue_titre"></h2></header>
+      <ol class="atouts">
+        <li><h3 data-t="distingue_1_titre"></h3><p data-t="distingue_1_texte"></p></li>
+        <li><h3 data-t="distingue_2_titre"></h3><p data-t="distingue_2_texte"></p></li>
+        <li><h3 data-t="distingue_3_titre"></h3><p data-t="distingue_3_texte"></p></li>
+        <li><h3 data-t="distingue_4_titre"></h3><p data-t="distingue_4_texte"></p></li>
+        <li><h3 data-t="distingue_5_titre"></h3><p data-t="distingue_5_texte"></p></li>
+      </ol>
+
+      <!-- SITE07 : un extrait de la chronique que le jeu écrit lui-même (source et choix des lignes : docs/etapes/SITE07_montagne-chronique-musique.md).
+           Rien n'y est réécrit : ne changer ces textes que pour recopier une autre chronique du jeu. -->
+      <figure class="chronique" id="chronique" aria-labelledby="t-chronique">
+        <div class="chronique-page page-parchemin">
+          <h3 id="t-chronique" data-t="chron_titre"></h3>
+          <p class="chronique-chapeau" data-t="chron_chapeau"></p>
+          <ol>
+            <li class="chron-an"><h4 data-t="chron_an_1"></h4><p data-t="chron_an_1_resume"></p></li>
+            <li><span class="chron-date" data-t="chron_1_date"></span> <span data-t="chron_1_texte"></span></li>
+            <li><span class="chron-date" data-t="chron_2_date"></span> <span data-t="chron_2_texte"></span></li>
+            <li class="chron-an"><h4 data-t="chron_an_2"></h4><p data-t="chron_an_2_resume"></p></li>
+            <li><span class="chron-date" data-t="chron_3_date"></span> <span data-t="chron_3_texte"></span></li>
+            <li class="chron-an"><h4 data-t="chron_an_3"></h4><p data-t="chron_an_3_resume"></p></li>
+            <li><span class="chron-date" data-t="chron_4_date"></span> <span data-t="chron_4_texte"></span></li>
+            <li><span class="chron-date" data-t="chron_5_date"></span> <span data-t="chron_5_texte"></span></li>
+            <li><span class="chron-date" data-t="chron_6_date"></span> <span data-t="chron_6_texte"></span></li>
+            <li class="chron-an"><h4 data-t="chron_an_4"></h4><p data-t="chron_an_4_resume"></p></li>
+            <li><span class="chron-date" data-t="chron_7_date"></span> <span data-t="chron_7_texte"></span></li>
+            <li><span class="chron-date" data-t="chron_8_date"></span> <span data-t="chron_8_texte"></span></li>
+            <li><span class="chron-date" data-t="chron_9_date"></span> <span data-t="chron_9_texte"></span></li>
+          </ol>
+        </div>
+        <figcaption data-t="chron_legende"></figcaption>
+      </figure>
+      <!-- SITE08 : le nain suivi, Kazra Mèche-d'or, une vraie naine du fort vitrine (scène 3 sur 5 : outils/vitrine/suivre.mjs) -->
+      <aside class="suivi" data-scene="dortoir">
+        <img class="suivi-scene" src="images/suivi/dortoir.webp" width="480" height="270" loading="lazy" data-t-alt="suivi_3_alt" alt="">
+        <div class="suivi-texte">
+          <p class="suivi-nom"><img class="suivi-portrait" src="images/suivi/portrait.webp" width="128" height="128" loading="lazy" alt=""><b data-t="suivi_nom"></b></p>
+          <p data-t="suivi_3"></p>
+        </div>
+      </aside>
+    </section>
+
+    <div class="galerie" data-roche="granite" aria-hidden="true"><canvas class="nains" data-nains="300"></canvas></div>
+
+    <!-- Étage −4 : les archives. Comment ce jeu est fait : la lettre du créateur -->
+    <section class="etage archives" id="archives" data-etage="4" aria-labelledby="t-fabrique">
+      <!-- SITE10 : la roche de cet étage (style/strates.css) -->
+      <div class="roches" data-roche="granite" aria-hidden="true">
+        <i class="strate b" data-roche="basalte" style="--haut:58%;--dx:-260px"></i>
+        <i class="filon" data-filon="or" style="--x:5%;--y:16%"></i>
+        <i class="filon retourne" data-filon="argent" style="--x:96%;--y:30%"></i>
+        <i class="poche" data-poche="rubis" style="--x:92%;--y:10%;--d:-0.5s"></i>
+        <i class="poche" data-poche="saphir" style="--x:7%;--y:40%;--d:-1.9s"></i>
+        <i class="poche" data-poche="rubis" style="--x:93%;--y:50%;--d:-2.8s"></i>
+        <i class="filon retourne" data-filon="platine" style="--x:4%;--y:86%"></i>
+        <i class="filon" data-filon="or" style="--x:95%;--y:91%"></i>
+        <i class="poche" data-poche="rubis" style="--x:8%;--y:71%;--d:-0.9s"></i>
+        <i class="poche" data-poche="rubis" style="--x:90%;--y:79%;--d:-3.2s"></i>
+      </div>
+      <header class="tete"><p class="niveau"><span>−4</span> <span data-t="etage_4"></span></p>
+        <h2 class="enseigne" id="t-fabrique" data-t="fabrique_titre"></h2></header>
+      <div class="lettre page-parchemin">
+        <p class="lettrine" data-t="fabrique_1"></p>
+        <p data-t="fabrique_2"></p>
+        <p data-t="fabrique_3"></p>
+        <p data-t="fabrique_4"></p>
+        <p class="fin" data-t="fabrique_5"></p>
+        <div class="lettre-pied">
+          <div class="signature"><span class="signature-trait"></span><span data-t="lettre_signature"></span></div>
+          <svg class="sceau" viewBox="0 0 100 100" aria-hidden="true">
+            <path class="cire" d="M50 4c9 0 13 6 21 8s15 1 19 9-1 14 1 22 8 13 5 21-10 9-14 16-4 15-12 17-13-3-21-3-13 5-21 2-8-11-13-17S4 70 3 62s5-13 5-21-3-15 2-21 12-5 19-9S41 4 50 4z"/>
+            <circle class="cire-creux" cx="50" cy="50" r="30"/>
+            <path class="cire-marque" d="M50 30l17.3 10v20L50 70 32.7 60V40z M50 41l7.8 4.5v9L50 59l-7.8-4.5v-9z"/>
+          </svg>
+        </div>
+      </div>
+      <!-- SITE08 : le nain suivi, Kazra Mèche-d'or, une vraie naine du fort vitrine (scène 4 sur 5 : outils/vitrine/suivre.mjs) -->
+      <aside class="suivi" data-scene="priere">
+        <img class="suivi-scene" src="images/suivi/priere.webp" width="480" height="270" loading="lazy" data-t-alt="suivi_4_alt" alt="">
+        <div class="suivi-texte">
+          <p class="suivi-nom"><img class="suivi-portrait" src="images/suivi/portrait.webp" width="128" height="128" loading="lazy" alt=""><b data-t="suivi_nom"></b></p>
+          <p data-t="suivi_4"></p>
+        </div>
+      </aside>
+    </section>
+
+    <div class="galerie" data-roche="basalte" aria-hidden="true"><canvas class="nains" data-nains="600"></canvas></div>
+
+    <!-- Le fond de la montagne : le trésor, et le bouton Steam en grand -->
+    <section class="etage tresor" id="tresor" data-etage="5" aria-labelledby="t-fin">
+      <!-- SITE10 : la roche de cet étage (style/strates.css) -->
+      <div class="roches" data-roche="basalte" aria-hidden="true">
+        <i class="strate" data-roche="obsidienne" style="--haut:37%;--dx:-610px"></i>
+        <i class="filon" data-filon="adamantite" style="--x:6%;--y:12%"></i>
+        <i class="filon retourne" data-filon="platine" style="--x:95%;--y:16%"></i>
+        <i class="poche" data-poche="diamant" style="--x:90%;--y:7%;--d:-1.1s"></i>
+        <i class="poche" data-poche="diamant" style="--x:9%;--y:23%;--d:-2.6s"></i>
+        <i class="poche" data-poche="rubis" style="--x:93%;--y:26%;--d:-0.3s"></i>
+        <i class="poche" data-poche="etoile-abysses" style="--x:24%;--y:49%;--d:-1.7s"></i>
+        <i class="magma lac" data-roche="magma"></i>
+        <i class="magma lac droite" data-roche="magma"></i>
+        <i class="magma mer" data-roche="magma"></i>
+        <i class="lueur-magma"></i>
+      </div>
+      <header class="tete"><p class="niveau"><span data-t="etage_5"></span></p></header>
+      <p class="fin-compte" id="t-fin"><b data-t="fin_nombre"></b> <span data-t="fin_nains"></span></p>
+      <p class="fin-accroche" data-t="fin_accroche"></p>
+      <!-- SITE08 : le nain suivi, Kazra Mèche-d'or, une vraie naine du fort vitrine (scène 5 sur 5 : outils/vitrine/suivre.mjs) -->
+      <aside class="suivi" data-scene="foule">
+        <img class="suivi-scene" src="images/suivi/foule.webp" width="480" height="270" loading="lazy" data-t-alt="suivi_5_alt" alt="">
+        <div class="suivi-texte">
+          <p class="suivi-nom"><img class="suivi-portrait" src="images/suivi/portrait.webp" width="128" height="128" loading="lazy" alt=""><b data-t="suivi_nom"></b></p>
+          <p data-t="suivi_5"></p>
+        </div>
+      </aside>
+      <img class="tas" src="images/tresor.webp" width="384" height="256" loading="lazy" alt="">
+      <div class="fin-bouton">
+        <a id="steam" class="plaque steam"></a>
+        <p class="steam-note" data-t="steam_note"></p>
+      </div>
+      <canvas class="nains foule" data-nains="700" aria-hidden="true"></canvas>
+    </section>
+  </main>
+
+  <!-- Le pied de page -->
+  <footer class="pied bois">
+    <ul class="fiche" data-t-aria="pied_fiche">
+      <li data-t="pied_systemes"></li>
+      <li data-t="pied_langues"></li>
+      <li data-t="pied_joueurs"></li>
+    </ul>
+    <ul class="liens" data-t-aria="pied_liens">
+      <li data-t="pied_steam"></li>
+      <li data-t="pied_itch"></li>
+    </ul>
+    <p class="titre-jeu" data-t="pied_titre"></p>
+  </footer>
+
+  <script src="textes/fr.js"></script>
+  <script src="textes/en.js"></script>
+  <script src="js/liens.js"></script>
+  <script src="js/zones.js"></script>
+  <script src="js/langue.js"></script>
+  <script src="js/montagne.js"></script>
+  <script src="js/musique.js"></script>
+  <script src="js/boucle.js"></script>
+  <script src="js/descente.js"></script>
+  <script src="js/nains.js"></script>
+  <script src="js/strates.js"></script>
+  <script src="js/survol.js"></script>
+</body>
+</html>
