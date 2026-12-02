@@ -1,12 +1,12 @@
 // Les boucles muettes filmées dans le jeu, posées par-dessus leur image fixe (qui est leur première image) :
 //   #boucle : la grande boucle de SITE02, dans la fenêtre de l'étage −1 ; [data-boucle="nom"] : les petites boucles des étages (SITE05).
-// Aucune n'est chargée si le visiteur a demandé moins d'animations ou sur un petit téléphone : l'image fixe reste.
+// Aucune n'est chargée si le visiteur a demandé moins d'animations ou d'économiser ses données : l'image fixe reste.
 // Chacune ne se charge qu'en arrivant dessus et s'arrête quand on la quitte. Sans son, sans commandes, cachée aux lecteurs d'écran.
 (function () {
   'use strict';
   var moinsAnimer = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var petit = window.matchMedia('(max-width: 640px)');
-  if (moinsAnimer.matches || petit.matches || !('IntersectionObserver' in window)) return;
+  var economie = navigator.connection && navigator.connection.saveData; // « économiseur de données » du téléphone
+  if (moinsAnimer.matches || economie || !('IntersectionObserver' in window)) return;
   var videos = [];
 
   function poser(cadre, nom) {
