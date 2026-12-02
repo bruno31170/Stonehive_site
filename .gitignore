@@ -6,6 +6,7 @@ docs/
 outils/
 prive/
 CLAUDE.local.md
+*.md
 .claude/
 video/avant-*/
 
