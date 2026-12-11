@@ -17,6 +17,12 @@ a[href], button, .plaque, .zone, .descendre { cursor: url('../images/curseurs/ma
 /* (les filons, les pierres et les lacs de magma de SITE10 sont derrière les textes : ils ne sentent la souris que dans les marges) */
 .filon, .poche, .magma.lac { pointer-events: auto; }
 .compteur { pointer-events: auto; }
+/* (l'en-tête d'un étage prend toute la largeur : seuls l'enseigne et le niveau arrêtent la souris, pas le vide autour,
+   sinon une pierre posée à sa hauteur ne sent plus rien) */
+.tete { pointer-events: none; }
+.tete > * { pointer-events: auto; }
+/* (pareil pour le grand nombre du trésor : il ne prend que la largeur de ses chiffres) */
+.fin-compte { width: fit-content; margin-inline: auto; }
 .fin-bouton .steam { position: relative; }
 .piece, .eclat { position: absolute; pointer-events: none; }
 
