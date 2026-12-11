@@ -166,6 +166,8 @@ window.STONEHIVE_TEXTES.en = {
 
   // the modders page (mods.html) and its link in the footer of the main page
   pied_mods: 'For modders',
+  voies_nom: 'Site sections',
+  voies_presentation: 'Overview',
   mods_page_titre: 'Stonehive — for modders',
   mods_page_description: 'Almost everything in Stonehive can be changed by a mod, without touching the code: rules, colours, text and art. What a mod can do, and how to write one.',
   mods_retour: '← Back to the game',

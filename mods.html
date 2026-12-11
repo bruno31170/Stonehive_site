@@ -19,12 +19,12 @@
   <link rel="apple-touch-icon" href="images/icone-180.png">
   <link rel="stylesheet" href="style/couleurs.css">
   <link rel="stylesheet" href="style/page.css">
+  <link rel="stylesheet" href="style/voies.css">
   <link rel="stylesheet" href="style/mods.css">
 </head>
 <body class="page-mods">
 
   <div class="mods-haut">
-    <a class="plaque" href="index.html" data-t="mods_retour"></a>
     <nav class="langues" data-t-aria="langue_choix">
       <button type="button" class="plaque" data-langue="fr" data-t-aria="langue_fr" lang="fr">FR</button>
       <button type="button" class="plaque" data-langue="en" data-t-aria="langue_en" lang="en">EN</button>
@@ -36,6 +36,12 @@
     <h1 data-t="mods_titre"></h1>
     <p class="mods-accroche" data-t="mods_accroche"></p>
   </header>
+
+  <!-- La même barre que sur la page principale (style/voies.css) -->
+  <nav class="voies bois" data-t-aria="voies_nom">
+    <a class="plaque" href="index.html" data-t="voies_presentation"></a>
+    <span class="plaque on" aria-current="page" data-t="pied_mods"></span>
+  </nav>
 
   <main class="mods-corps">
 

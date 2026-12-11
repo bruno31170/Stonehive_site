@@ -166,6 +166,8 @@ window.STONEHIVE_TEXTES.fr = {
 
   // la page des moddeurs (mods.html) et son lien au pied de la page principale
   pied_mods: 'Pour les moddeurs',
+  voies_nom: 'Les parties du site',
+  voies_presentation: 'Présentation',
   mods_page_titre: 'Stonehive — pour les moddeurs',
   mods_page_description: 'Presque tout Stonehive se change par un mod, sans toucher au code : règles, couleurs, textes et dessins. Ce qu’un mod peut faire, et comment en écrire un.',
   mods_retour: '← Retour au jeu',

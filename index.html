@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="style/strates.css">
   <link rel="stylesheet" href="style/survol.css">
   <link rel="stylesheet" href="style/chantier.css">
+  <link rel="stylesheet" href="style/voies.css">
   <!-- SITE10 : dit tout de suite à style/strates.css que js/strates.js chargera les roches en descendant (sinon elles seraient toutes demandées d'emblée) -->
   <script>if ('IntersectionObserver' in window) document.documentElement.className += ' js-strates';</script>
 </head>
@@ -93,6 +94,12 @@
 
   <main>
     <div class="galerie" data-roche="terre" aria-hidden="true"><canvas class="nains" data-nains="10"></canvas></div>
+
+    <!-- La barre des deux parties du site (style/voies.css) : ici la présentation, à côté la page des moddeurs -->
+    <nav class="voies bois" data-t-aria="voies_nom">
+      <span class="plaque on" aria-current="page" data-t="voies_presentation"></span>
+      <a class="plaque" href="mods.html" data-t="pied_mods"></a>
+    </nav>
 
     <!-- Étage −1 : les salles. Le jeu en trois phrases, et la boucle filmée dans le jeu, encadrée comme une fenêtre sur le fort -->
     <section class="etage salles" id="salles" data-etage="1" aria-labelledby="t-resume">
