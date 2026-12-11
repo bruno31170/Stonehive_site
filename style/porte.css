@@ -1,0 +1,12 @@
+/* La porte de bois qui se ferme puis se rouvre quand on passe d'une page du site à l'autre (js/porte.js). */
+html::before, html::after { content: ''; position: fixed; top: 0; bottom: 0; width: 50.2%; z-index: 1000; pointer-events: none;
+  background: var(--bois-fond); image-rendering: pixelated; visibility: hidden;
+  transition: transform 0.42s cubic-bezier(0.6, 0, 0.3, 1), visibility 0s 0.42s; }
+html::before { left: 0; transform: translateX(-103%); border-right: 8px solid var(--fer-sombre);
+  box-shadow: inset -14px 0 0 var(--voile-bois), inset -15px 0 0 var(--reflet-bois), 8px 0 24px var(--shadow); }
+html::after { right: 0; transform: translateX(103%); border-left: 8px solid var(--fer-sombre);
+  box-shadow: inset 14px 0 0 var(--voile-bois), inset 15px 0 0 var(--reflet-bois), -8px 0 24px var(--shadow); }
+html.porte-fermee::before, html.porte-fermee::after { transform: none; visibility: visible;
+  transition: transform 0.42s cubic-bezier(0.6, 0, 0.3, 1), visibility 0s; }
+html.porte-sans::before, html.porte-sans::after { transition: none; }
+@media (prefers-reduced-motion: reduce) { html::before, html::after { display: none; } }
