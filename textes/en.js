@@ -90,10 +90,11 @@ window.STONEHIVE_TEXTES.en = {
   distingue_5_texte: 'Rules, colours, art and text: mods can change it all.',
 
   fabrique_titre: 'How this game is made',
-  fabrique_1: 'I make Stonehive alone, and I can’t code. I imagine the game and decide every rule and every matter of taste.',
+  fabrique_1: 'I make Stonehive alone, alongside my day job. I am a developer by trade, and yet I chose to hand all the code to an AI: I imagine the game and decide every rule and every matter of taste.',
   fabrique_2: 'All the code is written by an AI, Claude by Anthropic, under my direction. The images and the music are AI-generated, then chosen and touched up; the French and English text is written with AI.',
   fabrique_3: 'Nothing is generated while you play: everything is prepared, reviewed and shipped with the game.',
   fabrique_4: 'More than 3,000 automated tests run after every change, and bots play whole games. But no test can tell whether the game is fun: before release, I play it myself, then my friends do.',
+  fabrique_pourquoi: 'I did not make this game for the money. I will not pretend money means nothing to me, but it is not the main goal. Thanks to AI, I could finally create a game and move to the other side: listening to players, and watching my game evolve. What I look forward to most is version 1: talking with you, reading your bug reports and your ideas for what comes next. With AI, a great deal becomes possible, and it can come quickly.',
   fabrique_5: 'If you don’t want a game made this way, you know it before you buy.',
   lettre_signature: 'The maker of Stonehive',
 

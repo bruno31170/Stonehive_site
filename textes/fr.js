@@ -91,10 +91,11 @@ window.STONEHIVE_TEXTES.fr = {
   distingue_5_texte: 'Règles, couleurs, dessins et textes : les mods peuvent tout changer.',
 
   fabrique_titre: 'Comment ce jeu est fait',
-  fabrique_1: 'Je fais Stonehive seul, et je ne sais pas coder. J’imagine le jeu et je décide de chaque règle et de chaque goût.',
+  fabrique_1: 'Je fais Stonehive seul, à côté de mon travail. Je suis développeur de métier, et j’ai pourtant choisi de confier tout le code à une IA : j’imagine le jeu et je décide de chaque règle et de chaque goût.',
   fabrique_2: 'Tout le code est écrit par une IA, Claude d’Anthropic, sous ma direction. Les images et la musique sont générées par IA, puis choisies et retouchées ; les textes en français et en anglais sont écrits avec l’IA.',
   fabrique_3: 'Rien n’est généré pendant la partie : tout est préparé, relu et livré avec le jeu.',
   fabrique_4: 'Plus de 3 000 tests automatiques sont rejoués à chaque changement, et des robots jouent des parties entières. Mais aucun test ne dit si le jeu est amusant : avant sa sortie, je le teste moi-même, puis mes amis.',
+  fabrique_pourquoi: 'Je n’ai pas fait ce jeu par appât du gain. Je ne dis pas que l’argent m’est égal, mais ce n’est pas le but premier. Grâce à l’IA, j’ai enfin pu créer un jeu et passer de l’autre côté : écouter les joueurs, et voir mon jeu évoluer. Ce que j’attends le plus, c’est la version 1 : discuter avec vous, lire vos retours sur les bugs et vos idées pour la suite. Avec l’IA, beaucoup de choses deviennent possibles, et elles peuvent arriver vite.',
   fabrique_5: 'Si vous ne voulez pas d’un jeu fait ainsi, vous le savez avant de l’acheter.',
   lettre_signature: 'Le créateur de Stonehive',
 
