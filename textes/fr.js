@@ -197,6 +197,7 @@ window.STONEHIVE_TEXTES.fr = {
   mods_casse_2: 'Plusieurs mods s’appliquent dans l’ordre de votre liste : quand deux changent la même chose, le plus bas gagne. Chaque partie retient les mods de sa création.',
   mods_limites_titre: 'Ce qui ne se change pas encore',
   mods_limites_1: 'Les sortes de choses sont fixées par le jeu. Vous pouvez tout changer d’un lit, son coût, son dessin, son nom, son effet sur le sommeil, mais pas ajouter un meuble d’un genre nouveau. C’est pareil pour les terrains, les nourritures, les métiers et les besoins.',
+  mods_limites_2: 'C’est ce que je souhaite ouvrir ensuite, pour rendre le jeu encore plus moddable.',
   mods_suite_titre: 'La suite',
   mods_suite_1: 'Le Steam Workshop est prévu dès la sortie : s’abonner à un mod, et publier le sien depuis le jeu.',
   mods_suite_2: 'Le guide complet, avec la liste de tous les réglages, arrivera sur cette page avec la sortie du jeu.',

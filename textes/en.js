@@ -197,6 +197,7 @@ window.STONEHIVE_TEXTES.en = {
   mods_casse_2: 'Several mods apply in the order of your list: when two change the same thing, the lower one wins. Each saved game remembers the mods it was created with.',
   mods_limites_titre: 'What cannot be changed yet',
   mods_limites_1: 'The kinds of things are fixed by the game. You can change everything about a bed, its cost, its drawing, its name, its effect on sleep, but you cannot add a new kind of furniture. The same goes for terrains, foods, trades and needs.',
+  mods_limites_2: 'This is what I want to open up next, to make the game even more moddable.',
   mods_suite_titre: 'What comes next',
   mods_suite_1: 'Steam Workshop support is planned for launch: subscribe to a mod, and publish your own from the game.',
   mods_suite_2: 'The full guide, with the list of every setting, will arrive on this page when the game releases.',
