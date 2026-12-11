@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- La page des moddeurs : ce qu'un mod peut changer dans Stonehive, et comment en faire un. Même allure et mêmes textes en deux
+     langues que la page principale (textes/fr.js et textes/en.js, clés « mods_ ») ; le titre de l'onglet vient de data-titre. -->
+<html lang="fr" data-titre="mods_page_titre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stonehive — pour les moddeurs</title>
+  <meta name="description" data-t-content="mods_page_description" content="Presque tout Stonehive se change par un mod, sans toucher au code : règles, couleurs, textes et dessins. Ce qu'un mod peut faire, et comment en écrire un.">
+  <meta name="theme-color" content="#0d0b0a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Stonehive">
+  <meta property="og:title" data-t-content="mods_page_titre" content="Stonehive — pour les moddeurs">
+  <meta property="og:description" data-t-content="mods_page_description" content="Presque tout Stonehive se change par un mod, sans toucher au code : règles, couleurs, textes et dessins. Ce qu'un mod peut faire, et comment en écrire un.">
+  <meta property="og:url" content="https://stonehivegame.com/mods.html">
+  <meta property="og:image" content="https://stonehivegame.com/images/apercu.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icone-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icone-192.png">
+  <link rel="apple-touch-icon" href="images/icone-180.png">
+  <link rel="stylesheet" href="style/couleurs.css">
+  <link rel="stylesheet" href="style/page.css">
+  <link rel="stylesheet" href="style/mods.css">
+</head>
+<body class="page-mods">
+
+  <div class="mods-haut">
+    <a class="plaque" href="index.html" data-t="mods_retour"></a>
+    <nav class="langues" data-t-aria="langue_choix">
+      <button type="button" class="plaque" data-langue="fr" data-t-aria="langue_fr" lang="fr">FR</button>
+      <button type="button" class="plaque" data-langue="en" data-t-aria="langue_en" lang="en">EN</button>
+    </nav>
+  </div>
+
+  <header class="mods-entete">
+    <a href="index.html"><img class="mods-logo" src="images/logo.webp" width="960" height="288" data-t-alt="entree_logo_alt" alt=""></a>
+    <h1 data-t="mods_titre"></h1>
+    <p class="mods-accroche" data-t="mods_accroche"></p>
+  </header>
+
+  <main class="mods-corps">
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="m-changer">
+      <h2 id="m-changer" data-t="mods_changer_titre"></h2>
+      <p data-t="mods_changer_intro"></p>
+      <ul>
+        <li><b data-t="mods_changer_1_titre"></b> <span data-t="mods_changer_1"></span></li>
+        <li><b data-t="mods_changer_2_titre"></b> <span data-t="mods_changer_2"></span></li>
+        <li><b data-t="mods_changer_3_titre"></b> <span data-t="mods_changer_3"></span></li>
+        <li><b data-t="mods_changer_4_titre"></b> <span data-t="mods_changer_4"></span></li>
+        <li><b data-t="mods_changer_5_titre"></b> <span data-t="mods_changer_5"></span></li>
+        <li><b data-t="mods_changer_6_titre"></b> <span data-t="mods_changer_6"></span></li>
+      </ul>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="m-faire">
+      <h2 id="m-faire" data-t="mods_faire_titre"></h2>
+      <ol>
+        <li data-t="mods_faire_1"></li>
+        <li data-t="mods_faire_2"></li>
+        <li data-t="mods_faire_3"></li>
+        <li data-t="mods_faire_4"></li>
+      </ol>
+      <p data-t="mods_exemple_intro"></p>
+      <!-- un vrai mod.json, tiré du mod d'exemple livré avec le jeu (les noms des réglages sont ceux du jeu, les mêmes dans les deux langues) -->
+      <pre class="mods-code" tabindex="0" data-t-aria="mods_exemple_aria"><code>{
+  "nom": { "fr": "Automne gourmand", "en": "Hungry autumn" },
+  "description": {
+    "fr": "Herbe d'automne, nains plus gourmands",
+    "en": "Autumn grass, hungrier dwarves"
+  },
+  "auteur": "Vous",
+  "version": "1",
+
+  "reglages": { "HUNGER_PER_TICK": 1500, "NUTRITION_BERRY": 400 },
+  "couleurs": {
+    "GRASS": ["#5a4a1f", "#6a5524", "#7a6028", "#886a2c", "#977531"]
+  },
+  "textes": {
+    "fr": { "outils.lit": "🛏 Couchette" },
+    "en": { "outils.lit": "🛏 Bunk" }
+  },
+  "dessins": ["bed.0"]
+}</code></pre>
+      <p class="mods-note" data-t="mods_exemple_note"></p>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="m-casse">
+      <h2 id="m-casse" data-t="mods_casse_titre"></h2>
+      <p data-t="mods_casse_1"></p>
+      <p data-t="mods_casse_2"></p>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="m-limites">
+      <h2 id="m-limites" data-t="mods_limites_titre"></h2>
+      <p data-t="mods_limites_1"></p>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="m-suite">
+      <h2 id="m-suite" data-t="mods_suite_titre"></h2>
+      <p data-t="mods_suite_1"></p>
+      <p data-t="mods_suite_2"></p>
+    </section>
+
+  </main>
+
+  <footer class="pied bois">
+    <ul class="liens">
+      <li><a href="index.html" data-t="mods_retour"></a></li>
+    </ul>
+    <p class="titre-jeu" data-t="pied_titre"></p>
+  </footer>
+
+  <script src="textes/fr.js"></script>
+  <script src="textes/en.js"></script>
+  <script src="js/liens.js"></script>
+  <script src="js/langue.js"></script>
+</body>
+</html>

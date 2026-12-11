@@ -1,0 +1,28 @@
+/* La page des moddeurs (mods.html) : une colonne de feuilles de parchemin sur le fond sombre du jeu, sous le logo. */
+.page-mods { min-height: 100vh; display: flex; flex-direction: column; }
+.mods-haut { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; }
+.mods-haut .langues { display: flex; gap: 6px; }
+
+.mods-entete { text-align: center; padding: 8px 16px 26px; }
+.mods-logo { width: min(320px, 70vw); margin: 0 auto 10px; }
+.mods-entete h1 { color: var(--or); font-size: clamp(28px, 5vw, 44px); line-height: 1.15; text-shadow: 0 2px 0 var(--bord-ext); }
+.mods-accroche { max-width: 34em; margin: 12px auto 0; color: var(--text); font-size: 20px; }
+
+.mods-corps { flex: 1; width: min(820px, 100% - 32px); margin: 0 auto 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.mods-bloc { padding: 22px 26px 24px; }
+.mods-bloc h2 { font-size: clamp(20px, 3.2vw, 26px); line-height: 1.2; margin-bottom: 12px; color: var(--encre); }
+.mods-bloc ul, .mods-bloc ol { margin: 0 0 0.8em; padding-left: 1.3em; }
+.mods-bloc li { margin-bottom: 0.45em; }
+.mods-bloc li:last-child { margin-bottom: 0; }
+.mods-note { color: var(--encre-pale); font-size: 16px; }
+
+/* l'exemple de mod.json : une plaque sombre, qui défile de côté sur un petit écran au lieu de déborder */
+.mods-code { margin: 0 0 0.8em; padding: 14px 16px; overflow-x: auto; background: var(--input); color: var(--text);
+  border: 1px solid var(--bord-ext); border-radius: var(--arrondi-2); box-shadow: var(--ombre-creux);
+  font: 15px/1.5 ui-monospace, 'DejaVu Sans Mono', Consolas, monospace; tab-size: 2; }
+
+@media (max-width: 560px) {
+  .mods-bloc { padding: 18px 16px 20px; }
+  .mods-accroche { font-size: 18px; }
+  .mods-code { font-size: 13px; }
+}

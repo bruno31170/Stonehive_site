@@ -27,7 +27,8 @@
   function poser(langue) {
     var t = TEXTES[langue];
     document.documentElement.lang = langue;
-    document.title = texte(t, 'page_titre');
+    // le titre de l'onglet : « page_titre », ou la clé donnée par la page (data-titre sur <html> : mods.html)
+    document.title = texte(t, document.documentElement.getAttribute('data-titre') || 'page_titre');
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = texte(t, el.getAttribute('data-t')); });
     Object.keys(ATTRIBUTS).forEach(function (a) {
       document.querySelectorAll('[' + a + ']').forEach(function (el) { el.setAttribute(ATTRIBUTS[a], texte(t, el.getAttribute(a))); });
@@ -39,6 +40,7 @@
     });
     // le bouton Steam : un lien seulement quand l'adresse existe (js/liens.js), sinon « à venir », inactif
     var steam = document.getElementById('steam');
+    if (!steam) return; // une page sans bouton Steam (mods.html)
     if (LIENS.steam) {
       steam.setAttribute('href', LIENS.steam);
       steam.removeAttribute('aria-disabled');
