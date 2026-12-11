@@ -126,10 +126,13 @@ canvas.foule { width: calc(100% + 32px); margin-left: -16px; margin-right: -16px
 @media (prefers-reduced-motion: no-preference) {
   .roche-ici .poche::after { animation: scintiller 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
   @keyframes scintiller { 0%, 58%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 72% { opacity: 1; transform: scale(1) rotate(20deg); } 86% { opacity: 0.25; transform: scale(0.7) rotate(40deg); } }
-  .roche-ici .magma.mer::before { animation: couler 46s linear infinite; }
-  .roche-ici .magma.lac::before { animation: descendre 64s linear infinite; }
-  @keyframes couler { to { transform: translateX(-288px); } }
-  @keyframes descendre { to { transform: translateY(-288px); } }
+  /* (la coulée est lente : sans calque à elle, le navigateur la déplace pixel entier par pixel entier et elle saccade ;
+     will-change lui donne son calque, qui glisse alors par fractions de pixel) */
+  .roche-ici .magma::before { will-change: transform; backface-visibility: hidden; }
+  .roche-ici .magma.mer::before { animation: couler 30s linear infinite; }
+  .roche-ici .magma.lac::before { animation: descendre 40s linear infinite; }
+  @keyframes couler { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-288px, 0, 0); } }
+  @keyframes descendre { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -288px, 0); } }
   .roche-ici .lueur-magma { animation: souffler 5.5s ease-in-out infinite; }
   @keyframes souffler { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
 }
