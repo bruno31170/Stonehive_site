@@ -81,12 +81,12 @@
     [roue, roue2].forEach(function (o) { if (o) ch.animer(o, images(function (v) { return { rotate: (-cote * v * 5) + 'deg' }; }), { duration: T }); });
     ch.animer(calque, [{ opacity: 0 }, { opacity: 1 }], { duration: 160 });
 
-    // calée : la boucle peut jouer, le cadre tremble un peu (pendule de SITE14), la corde tombe, la poulie s'efface, le nain s'en va
+    // calée : la boucle peut jouer, le cadre tremble un peu (pendule de SITE14), la corde et la poulie s'effacent sur place, le nain s'en va
     setTimeout(function () {
       monte.forEach(function (a) { a.cancel(); });
       fin(F);
       if (window.STONEHIVE_POIDS) window.STONEHIVE_POIDS.pousser(F, 0.7 * cote);
-      [corde].concat(brins).forEach(function (c) { ch.animer(c, [{ translate: '0px 0px', opacity: 1 }, { translate: '0px 150px', opacity: 0 }], { duration: 480, easing: 'ease-in' }); });
+      [corde].concat(brins).forEach(function (c) { ch.animer(c, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 260 }); });
       [poulie, renvoi].forEach(function (o) { if (o) ch.animer(o, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 260 }); });
       if (tire) {
         tire.classList.remove('ch-tire'); tire.classList.add('marche');
