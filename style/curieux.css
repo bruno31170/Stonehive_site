@@ -1,0 +1,18 @@
+/* SITE18 — les nains curieux (js/curieux.js) : une tête de nain sort de derrière le bord d'un cadre, regarde vers la souris, se cache.
+   .cu-trou : la découpe posée contre le bord, côté vide (le bord coupe le nain : il a l'air derrière le cadre) ; .cu-sort : ce qui
+   glisse (translate) ; .cu-regard : ce qui se penche vers la souris (rotate) ; dedans, un nain du chantier (style/chantier-nains.css).
+   On n'anime que transform (translate, rotate, scale). Rien n'est posé avec « moins d'animations » ni au repos. */
+.cu-trou { position: absolute; z-index: 6; overflow: hidden; pointer-events: none; contain: layout paint style; }
+.cu-trou.fixe { position: fixed; z-index: 19; }
+.cu-trou.derriere { z-index: auto; contain: none; }
+.cu-sort { position: absolute; width: var(--c); height: var(--c); will-change: transform; }
+.cu-regard { position: absolute; inset: 0; transform-origin: 50% 100%; transition: rotate 0.2s ease-out; }
+.cu-trou .ch-nain::before { display: none; }
+
+/* les surprises : la chope du jeu, levée deux fois ; une pièce du tas d'or, tendue, qui tourne */
+.cu-chope { position: absolute; left: 60%; top: 14%; width: 30%; height: 37%; background: url('../images/chope.webp') center / contain no-repeat;
+  image-rendering: pixelated; transform-origin: 30% 90%; }
+.cu-regard.gauche .cu-chope { left: 10%; scale: -1 1; }
+.cu-piece { position: absolute; left: 68%; top: 22%; width: 13px; height: 13px; border-radius: 50%; border: 2px solid #8a5a1a;
+  background: radial-gradient(circle at 35% 30%, #fff3c0, #f0c36a 45%, #c98a2c); box-shadow: 0 0 8px #f0c36a90; }
+.cu-regard.gauche .cu-piece { left: 8%; }
