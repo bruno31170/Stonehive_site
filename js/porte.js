@@ -1,4 +1,4 @@
-// La porte entre les pages du site : elle se ferme au clic sur un lien vers l'autre page, et se rouvre à l'arrivée.
+// La porte entre les pages du site : elle se ferme au clic sur un lien vers une autre page, et se rouvre à l'arrivée.
 // L'arrivée porte fermée est posée dès l'en-tête de la page (petit script en ligne), pour qu'aucune image ne passe avant.
 (function () {
   var racine = document.documentElement;
@@ -21,7 +21,7 @@
 
   if (calme) return;
   document.addEventListener('click', function (e) {
-    var lien = e.target.closest && e.target.closest('a[href="mods.html"], a[href="index.html"]');
+    var lien = e.target.closest && e.target.closest('a[href="mods.html"], a[href="index.html"], a[href="suite.html"]');
     if (!lien || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     try { sessionStorage.setItem(CLE, '1'); } catch (err) { /* stockage refusé : la porte se ferme, la page arrive ouverte */ }

@@ -23,6 +23,9 @@
 .mods-bloc li { margin-bottom: 0.45em; }
 .mods-bloc li:last-child { margin-bottom: 0; }
 .mods-note { color: var(--encre-pale); font-size: 16px; }
+/* un lien dans le parchemin (vers l'autre page) : à l'encre, souligné, jamais le bleu du navigateur */
+.mods-bloc a { color: var(--encre); font-weight: 600; text-underline-offset: 3px; }
+.mods-bloc a:hover, .mods-bloc a:focus-visible { color: var(--encre-pale); }
 
 /* l'exemple de mod.json : une plaque sombre, qui défile de côté sur un petit écran au lieu de déborder */
 .mods-code { margin: 0 0 0.8em; padding: 14px 16px; overflow-x: auto; background: var(--input); color: var(--text);

@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="style/or.css">
   <link rel="stylesheet" href="style/coulee.css">
   <link rel="stylesheet" href="style/chantier.css">
-  <link rel="stylesheet" href="style/voies.css">
+  <link rel="stylesheet" href="style/voies.css?v=2">
   <link rel="stylesheet" href="style/porte.css">
   <script>try { if (sessionStorage.getItem('stonehive-porte')) document.documentElement.className += ' porte-fermee porte-sans'; } catch (e) {}</script>
   <!-- SITE10 : dit tout de suite à style/strates.css que js/strates.js chargera les roches en descendant (sinon elles seraient toutes demandées d'emblée) -->
@@ -121,10 +121,11 @@
   <main>
     <div class="galerie" data-roche="terre" aria-hidden="true"><canvas class="nains" data-nains="10"></canvas></div>
 
-    <!-- La barre des deux parties du site (style/voies.css) : ici la présentation, à côté la page des moddeurs -->
+    <!-- La barre des trois parties du site (style/voies.css) : ici la présentation, à côté la page des moddeurs et « La suite » -->
     <nav class="voies bois" data-t-aria="voies_nom">
       <span class="plaque on" aria-current="page" data-t="voies_presentation"></span>
       <a class="plaque" href="mods.html" data-t="pied_mods"></a>
+      <a class="plaque" href="suite.html" data-t="voies_suite"></a>
     </nav>
 
     <!-- Étage −1 : les salles. Le jeu en trois phrases, et la boucle filmée dans le jeu, encadrée comme une fenêtre sur le fort -->
@@ -386,6 +387,7 @@
       <li data-t="pied_steam"></li>
       <li data-t="pied_itch"></li>
       <li><a href="mods.html" data-t="pied_mods"></a></li>
+      <li><a href="suite.html" data-t="voies_suite"></a></li>
     </ul>
     <p class="titre-jeu" data-t="pied_titre"></p>
   </footer>
@@ -405,7 +407,7 @@
   <script src="js/liens.js"></script>
   <script src="js/zones.js"></script>
   <script src="js/langue.js"></script>
-  <script src="js/porte.js"></script>
+  <script src="js/porte.js?v=2"></script>
   <script src="js/montagne.js"></script>
   <script src="js/musique.js"></script>
   <script src="js/scene.js?v=4"></script>

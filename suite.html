@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- La page « La suite » : ce que le créateur prépare après la sortie du jeu. Même allure que la page des moddeurs (style/mods.css),
+     mêmes textes en deux langues (textes/fr.js et textes/en.js, clés « suite_ ») ; le titre de l'onglet vient de data-titre. -->
+<html lang="fr" data-titre="suite_page_titre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stonehive — La suite</title>
+  <meta name="description" data-t-content="suite_page_description" content="Ce que je prépare après la sortie de Stonehive : dans la prochaine version, des mods qui ajoutent du neuf au jeu.">
+  <meta name="theme-color" content="#0d0b0a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Stonehive">
+  <meta property="og:title" data-t-content="suite_page_titre" content="Stonehive — La suite">
+  <meta property="og:description" data-t-content="suite_page_description" content="Ce que je prépare après la sortie de Stonehive : dans la prochaine version, des mods qui ajoutent du neuf au jeu.">
+  <meta property="og:url" content="https://stonehivegame.com/suite.html">
+  <meta property="og:image" content="https://stonehivegame.com/images/apercu.jpg">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icone-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icone-192.png">
+  <link rel="apple-touch-icon" href="images/icone-180.png">
+  <link rel="stylesheet" href="style/couleurs.css">
+  <link rel="stylesheet" href="style/page.css">
+  <link rel="stylesheet" href="style/voies.css?v=2">
+  <link rel="stylesheet" href="style/porte.css">
+  <script>try { if (sessionStorage.getItem('stonehive-porte')) document.documentElement.className += ' porte-fermee porte-sans'; } catch (e) {}</script>
+  <link rel="stylesheet" href="style/mods.css?v=3">
+</head>
+<body class="page-mods">
+
+  <div class="mods-haut">
+    <nav class="langues" data-t-aria="langue_choix">
+      <button type="button" class="plaque" data-langue="fr" data-t-aria="langue_fr" lang="fr">FR</button>
+      <button type="button" class="plaque" data-langue="en" data-t-aria="langue_en" lang="en">EN</button>
+    </nav>
+  </div>
+
+  <header class="mods-entete">
+    <a href="index.html"><img class="mods-logo" src="images/logo.webp" width="960" height="288" data-t-alt="entree_logo_alt" alt=""></a>
+    <h1 data-t="voies_suite"></h1>
+    <p class="mods-accroche" data-t="suite_accroche"></p>
+  </header>
+
+  <!-- La même barre que sur les deux autres pages (style/voies.css) -->
+  <nav class="voies bois" data-t-aria="voies_nom">
+    <a class="plaque" href="index.html" data-t="voies_presentation"></a>
+    <a class="plaque" href="mods.html" data-t="pied_mods"></a>
+    <span class="plaque on" aria-current="page" data-t="voies_suite"></span>
+  </nav>
+
+  <main class="mods-corps">
+
+    <!-- Un seul sujet pour l'instant : les mods qui ajoutent. Aucune date. -->
+    <section class="mods-bloc page-parchemin" aria-labelledby="s-mods">
+      <h2 id="s-mods" data-t="suite_mods_titre"></h2>
+      <p data-t="suite_mods_1"></p>
+      <p data-t="suite_mods_2"></p>
+      <p data-t="suite_mods_3"></p>
+      <p class="mods-note" data-t="suite_date"></p>
+      <p><a href="mods.html" data-t="suite_lien_mods"></a></p>
+    </section>
+
+  </main>
+
+  <footer class="pied bois">
+    <ul class="liens">
+      <li><a href="index.html" data-t="mods_retour"></a></li>
+    </ul>
+    <p class="titre-jeu" data-t="pied_titre"></p>
+  </footer>
+
+  <script src="textes/fr.js"></script>
+  <script src="textes/en.js"></script>
+  <script src="js/liens.js"></script>
+  <script src="js/langue.js"></script>
+  <script src="js/porte.js?v=2"></script>
+</body>
+</html>

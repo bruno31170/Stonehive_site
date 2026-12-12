@@ -205,4 +205,17 @@ window.STONEHIVE_TEXTES.en = {
   mods_suite_titre: 'What comes next',
   mods_suite_1: 'Steam Workshop support is planned for launch: subscribe to a mod, and publish your own from the game.',
   mods_suite_2: 'The full guide, with the list of every setting, will arrive on this page when the game releases.',
+  mods_suite_3: 'And after launch: see the “What’s next” page →',
+
+  // the “What's next” page (suite.html): what the creator is preparing after launch
+  voies_suite: 'What’s next',
+  suite_page_titre: 'Stonehive — What’s next',
+  suite_page_description: 'What I am preparing after Stonehive comes out: in the next version, mods that add new things to the game.',
+  suite_accroche: 'What I am preparing after the game comes out.',
+  suite_mods_titre: 'Mods that add',
+  suite_mods_1: 'At launch, a mod can already change almost everything that exists: settings, colours, texts, drawings, sounds.',
+  suite_mods_2: 'In the next version, I want a mod to be able to add new things too: furniture, terrains, foods, trades, needs.',
+  suite_mods_3: 'It will be a free update.',
+  suite_date: 'I give no date: I would rather ship a solid version than make a promise.',
+  suite_lien_mods: 'What a mod can already do →',
 };
