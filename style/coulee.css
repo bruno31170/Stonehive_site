@@ -1,0 +1,49 @@
+/* SITE19 — le bouton Steam forgé (js/coulee.js). Le vrai bouton est dans la page depuis le début, seulement invisible ; à sa
+   place, un moule de pierre vide. Deux nains apportent un creuset, l'or coule et remplit le moule de gauche à droite, un coup de
+   marteau, le moule s'ouvre : le bouton est là. On n'anime que transform (translate, rotate, scale) et opacity ; à la fin tout
+   est retiré, il ne reste que le bouton. Le moule et le creuset sont dessinés ici (pierre du site, fer, bois), comme la poulie.
+   Sans js/coulee.js aucune de ces classes n'est posée : le bouton est là. */
+@media (prefers-reduced-motion: no-preference) {
+  .fin-bouton .steam.a-couler { opacity: 0; }
+}
+.fin-bouton .steam.coule-en-cours { position: relative; z-index: 3; }
+.coulee { position: absolute; pointer-events: none; }
+.coulee > *, .coulee-equipe > * { position: absolute; }
+
+/* le moule : deux moitiés d'une même dalle de pierre (chacune montre sa part du dessin), creusée à la forme du bouton */
+.coulee-moule { z-index: 1; top: -12px; bottom: -12px; width: calc(50% + 12px); overflow: hidden; will-change: transform, opacity; }
+.coulee-moule.g { left: -12px; }
+.coulee-moule.d { right: -12px; }
+.coulee-pierre { position: absolute; top: 0; bottom: 0; left: 0; width: var(--l); box-sizing: border-box; border: 2px solid #000; border-radius: 7px;
+  background: linear-gradient(#ffffff1f, #00000059), url('../images/roches/granite.webp') 0 0 / 144px 144px, #6a665a;
+  box-shadow: inset 0 2px 0 #ffffff4d, inset 0 -3px 0 #00000099, inset 2px 0 0 #ffffff1f, inset -2px 0 0 #00000059; }
+.coulee-moule.d .coulee-pierre { left: auto; right: 0; }
+.coulee-creux { position: absolute; inset: 10px; border-radius: 5px; background: #15100c; box-shadow: inset 0 6px 10px #000, inset 0 -1px 0 #ffffff26, 0 1px 0 #ffffff40, 0 -1px 0 #00000080; }
+/* (le jet : l'entaille par où l'or entre, au-dessus du bout gauche) */
+.coulee-jet { position: absolute; left: 27px; top: 0; width: 18px; height: 12px; background: #15100c; box-shadow: inset 2px 0 0 #000, inset -2px 0 0 #000; }
+
+/* l'or : une plaque à l'image du bouton, découverte de gauche à droite (deux glissières en sens contraires : rien n'est étiré),
+   blanche de chaleur puis dorée */
+.coulee-or { z-index: 2; inset: 0; overflow: hidden; border-radius: 5px; }
+.coulee-glisse, .coulee-plaque, .coulee-blanc { position: absolute; inset: 0; will-change: transform, opacity; }
+.coulee-glisse { overflow: hidden; }
+.coulee-plaque { box-sizing: border-box; border: 3px solid #2c1c0b; border-radius: 5px; background: linear-gradient(#ffe6a6, #f0c36a 45%, #c98a2c);
+  box-shadow: inset 0 2px 0 #fff8e0b0, inset 0 -5px 0 #8a5a1a80; }
+.coulee-blanc { border-radius: 3px; background: linear-gradient(#fffef2, #fff3c4 50%, #ffc860); box-shadow: inset 0 0 16px #ff9a3a; }
+/* le filet d'or qui tombe du creuset */
+.coulee-filet { z-index: 4; left: 22px; width: 8px; border-radius: 4px; background: linear-gradient(90deg, #ffb04a, #fffbe6 45%, #ffd27a); box-shadow: 0 0 9px #ff9a3a;
+  transform-origin: 50% 0; scale: 1 0; will-change: transform, opacity; }
+
+/* l'équipe : les nains du chantier, la barre de bois sur leurs épaules, le creuset de fer pendu au milieu */
+.coulee-equipe { z-index: 0; width: 0; height: 0; will-change: transform, opacity; }
+.coulee-barre { height: 5px; border-radius: 2px; background: linear-gradient(#9a7040, #4a3019); box-shadow: 0 0 0 1px #000; }
+.coulee-creuset { width: 28px; height: 25px; transform-origin: 50% 0; border-radius: 3px 3px 12px 12px; background: linear-gradient(90deg, #1a1b1e, #5d6167 42%, #1a1b1e);
+  box-shadow: 0 0 0 1px #000, inset 0 3px 0 #8a8f97; will-change: transform; }
+.coulee-creuset::before { content: ''; position: absolute; left: 3px; right: 3px; top: 0; height: 6px; border-radius: 50%; background: radial-gradient(#fffbe6, #ffb04a 75%); }
+.coulee-braise { position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at 50% 78%, #ffb04a, #e0662ab0 50%, transparent 82%); box-shadow: 0 0 16px #ff7a2a;
+  will-change: opacity; }
+
+/* l'éclat : le bouton brille une fois */
+.coulee-eclat { z-index: 4; inset: 0; overflow: hidden; border-radius: 5px; }
+.coulee-eclat > i { position: absolute; top: -30%; bottom: -30%; left: 0; width: 24%; transform: skewX(-18deg); translate: -160% 0;
+  background: linear-gradient(90deg, transparent, #fffdf0d9 50%, transparent); will-change: transform; }

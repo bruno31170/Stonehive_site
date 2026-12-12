@@ -1,0 +1,6 @@
+/* SITE19 — l'or vivant (js/or.js) : la toile des pièces, posée par-dessus le tas dessiné, du bas du cadre du nain suivi au haut
+   du bouton. Elle passe SOUS le bouton Steam et sa note (.fin-bouton) et ne prend aucun clic : rien ne gêne le bouton.
+   Un point de la toile = un point de la page (pièces nettes, comme les étincelles). Sans js/or.js : rien de tout ceci n'existe. */
+.or-toile { position: absolute; z-index: 2; pointer-events: none; image-rendering: pixelated; }
+/* (le tas dessiné ne se balance plus au survol : les pièces posées dessus ne le suivraient pas ; il garde son éclat) */
+.or-vivant .tas:hover { animation: none; }

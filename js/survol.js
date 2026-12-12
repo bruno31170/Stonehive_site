@@ -55,6 +55,7 @@
     if (moinsAnimer.matches || t - dernier < 600) return;
     dernier = t;
     var salle = tas.parentNode;
+    if (salle.classList.contains('or-vivant')) return; // (SITE19 : les vraies pièces de js/or.js les remplacent)
     for (var k = 0; k < 7; k++) {
       var p = document.createElement('i');
       p.className = 'piece';
