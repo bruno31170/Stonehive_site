@@ -205,7 +205,7 @@ window.STONEHIVE_TEXTES.fr = {
   mods_suite_titre: 'La suite',
   mods_suite_1: 'Le Steam Workshop est prévu dès la sortie : s’abonner à un mod, et publier le sien depuis le jeu.',
   mods_suite_2: 'Le guide complet, avec la liste de tous les réglages, arrivera sur cette page avec la sortie du jeu.',
-  mods_suite_3: 'Et après la sortie : voir la page « La suite » →',
+  mods_suite_3: 'Et après la sortie : la suite',
 
   // la page « La suite » (suite.html) : ce que le créateur prépare après la sortie
   voies_suite: 'La suite',
@@ -217,5 +217,5 @@ window.STONEHIVE_TEXTES.fr = {
   suite_mods_2: 'Dans la prochaine version, je veux qu’un mod puisse aussi ajouter du neuf : des meubles, des terrains, des nourritures, des métiers, des besoins.',
   suite_mods_3: 'Ce sera une mise à jour gratuite.',
   suite_date: 'Je ne donne pas de date : je préfère une version solide à une promesse.',
-  suite_lien_mods: 'Ce qu’un mod peut déjà faire →',
+  suite_lien_mods: 'Ce qu’un mod peut déjà faire',
 };
