@@ -21,11 +21,12 @@
   var econome = !!(navigator.connection && navigator.connection.saveData);
 
   function fin(F) {
+    if (ch.tenir) ch.tenir(F, false);
     F.classList.remove('a-hisser'); F.classList.remove('hisse-en-cours');
     (F.querySelector('#boucle') || F).dispatchEvent(new CustomEvent('stonehive-cale'));
   }
 
-  function hisser(F, k) {
+  function hisser(F) {
     var r = F.getBoundingClientRect(), l = r.width, h = r.height, C = ch.taille();
     var D = Math.min(120, h * MONTEE), T = 3 * TIREE + REBOND;
     var point = F.closest('.point, .fenetre');
@@ -99,8 +100,9 @@
   }
 
   var images = document.querySelectorAll('.point .point-image, .grandir .point-image, .fenetre');
-  Array.prototype.forEach.call(images, function (F, k) {
+  Array.prototype.forEach.call(images, function (F) {
     F.classList.add('a-hisser');
-    scene.arrivee(F, { haut: HAUT, presse: 0.3 }, function () { if (moinsAnimer.matches) fin(F); else hisser(F, k); }, function () { fin(F); });
+    if (ch.tenir) ch.tenir(F, true); // (pas balancée tant qu'elle attend ou monte : voir js/chantier-nains.js)
+    scene.arrivee(F, { haut: HAUT, presse: 0.3 }, function () { if (moinsAnimer.matches) fin(F); else hisser(F); }, function () { fin(F); });
   });
 })();

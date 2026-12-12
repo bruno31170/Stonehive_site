@@ -2,8 +2,7 @@
 // courant vers le bas et déroule le parchemin derrière lui, le rouleau s'amincit puis disparaît, le nain souffle et sort.
 // Le parchemin n'est pas repeint : il est derrière une fenêtre (.rouleau-vue) qui descend, pendant que lui remonte d'autant
 // (deux translate opposés, menés par le navigateur) ; sa place dans la page est la même du début à la fin, le texte n'est jamais touché.
-// Une fois par parchemin, quand le visiteur s'est posé et qu'il est en vue (js/scene.js). À la fin : « stonehive-deroule » sur le
-// parchemin. Téléphone et économiseur de données : sans nain.
+// Une fois par parchemin, quand le visiteur s'est posé et qu'il est en vue (js/scene.js). Téléphone et économiseur de données : sans nain.
 // « Moins d'animations » : rien. Sans ce fichier : les parchemins sont là, déroulés. Style : style/rouleau.css.
 (function () {
   'use strict';
@@ -17,12 +16,11 @@
   if (!scene || !scene.arrivee || !ch || moinsAnimer.matches) return;
   var econome = !!(navigator.connection && navigator.connection.saveData);
 
-  function fin(place, P, saute) {
+  function fin(place) {
     place.classList.remove('a-derouler'); place.classList.remove('deroule-en-cours');
     place.classList.add('deroule');
     var figure = place.closest('.chronique');
     if (figure) figure.classList.add('rouleau-fait');
-    P.dispatchEvent(new CustomEvent('stonehive-deroule', { detail: { saute: !!saute } }));
   }
 
   function derouler(place, P) {
@@ -49,7 +47,7 @@
     if (coureur) ch.animer(coureur, [{ translate: '0px 0px' }, { translate: '0px ' + H + 'px' }], o);
     setTimeout(function () {
       anims.forEach(function (a) { a.cancel(); });
-      fin(place, P);
+      fin(place);
       ch.animer(rouleau, [{ opacity: 1 }, { opacity: 0 }], { duration: 160 }).onfinish = function () { if (rouleau.parentNode) place.removeChild(rouleau); };
       if (!coureur) return;
       // il souffle (il s'essuie le front), puis sort par le côté
@@ -64,7 +62,6 @@
 
   var parchemins = document.querySelectorAll('.chronique-page, .etage .lettre');
   if (!parchemins.length) return;
-  window.STONEHIVE_ROULEAU = true;
   Array.prototype.forEach.call(parchemins, function (P) {
     // la place du parchemin (même taille, même endroit) et la fenêtre derrière laquelle il se déroule
     var place = document.createElement('div'), vue = document.createElement('div');
@@ -73,7 +70,7 @@
     place.appendChild(vue); vue.appendChild(P);
     var figure = place.closest('.chronique');
     if (figure) figure.classList.add('rouleau-pris');
-    scene.arrivee(place, { haut: HAUT, presse: 0.25 }, function () { if (moinsAnimer.matches) fin(place, P, true); else derouler(place, P); },
-      function () { fin(place, P, true); });
+    scene.arrivee(place, { haut: HAUT, presse: 0.25 }, function () { if (moinsAnimer.matches) fin(place); else derouler(place, P); },
+      function () { fin(place); });
   });
 })();

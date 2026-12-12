@@ -87,6 +87,15 @@
     guet.observe(el);
   }
 
+  // SITE20 — rien ne tourne hors de l'écran : un étage loin de l'écran reçoit .hors-champ, et ses animations sans fin
+  // (lueurs, fumée, logo, poches de gemmes, magma : style/etages.css) s'arrêtent ; elles reprennent avant d'être vues.
+  if ('IntersectionObserver' in window) {
+    var champ = new IntersectionObserver(function (vues) {
+      vues.forEach(function (vue) { vue.target.classList.toggle('hors-champ', !vue.isIntersecting); });
+    }, { rootMargin: '300px 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('.etage'), function (el) { champ.observe(el); });
+  }
+
   function secouer() { bouge = true; reveiller(); }
   window.addEventListener('scroll', secouer, { passive: true });
   window.addEventListener('resize', secouer);

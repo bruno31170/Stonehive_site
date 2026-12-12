@@ -259,6 +259,9 @@ canvas.foule { height: 190px; margin-top: 26px; background: linear-gradient(tran
   @keyframes balancer { 0%, 100% { transform: rotate(-0.7deg); } 50% { transform: rotate(0.7deg); } }
   .descendre i { animation: inviter 1.8s ease-in-out infinite; }
   @keyframes inviter { 0%, 100% { transform: translateY(0) rotate(45deg); } 50% { transform: translateY(6px) rotate(45deg); } }
+  /* SITE20 — hors de l'écran (js/scene.js pose .hors-champ sur l'étage), les animations sans fin s'arrêtent : personne ne les voit */
+  .hors-champ :is(.lueur, .logo, .descendre i, .lueur-magma), .hors-champ :is(.fumee, .poche, .magma)::before,
+  .hors-champ :is(.fumee, .poche, .magma)::after { animation-play-state: paused !important; }
   /* les parties apparaissent en montant quand on y arrive (js/descente.js pose .vu) */
   .js-descente :is(.point, .atouts li, .lettre, .fenetre, .resume, .chronique):not(.vu) { opacity: 0; translate: 0 34px; }
   .js-descente :is(.point, .atouts li, .lettre, .fenetre, .resume, .chronique) { transition: opacity 0.8s ease, translate 0.8s ease; }

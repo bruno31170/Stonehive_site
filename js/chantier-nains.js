@@ -35,10 +35,13 @@
     n.appendChild(corps);
     return n;
   }
+  // SITE20 : tant que les nains la tiennent (cachée, puis portée), l'enseigne n'est pas balancée par js/poids.js : sinon son
+  // balancement, réécrit à chaque image, obligerait le navigateur à reprendre son animation (des images lentes pendant l'arrivée)
+  function tenir(el, oui) { var p = window.STONEHIVE_POIDS; if (p && p.tenir) p.tenir(el, oui); }
   // (raccourci : une animation du navigateur qui garde son dernier état jusqu'à ce qu'on l'annule)
   function animer(el, images, o) { o.fill = o.fill || 'both'; return el.animate(images, o); }
   var hasard = Math.floor(Math.random() * 24);
-  window.STONEHIVE_CHANTIER = { nain: nain, creer: creer, taille: taille, animer: animer, TELEPHONE: TELEPHONE,
+  window.STONEHIVE_CHANTIER = { nain: nain, creer: creer, taille: taille, animer: animer, tenir: tenir, TELEPHONE: TELEPHONE,
     dessin: function () { hasard = (hasard + 7) % 24; return hasard; } };
 
   // ── Les enseignes portées ──
@@ -79,6 +82,7 @@
     }, PORTER + LEVER * 0.6);
     setTimeout(function () {
       anims.slice(0, 3).forEach(function (a) { a.cancel(); });
+      tenir(E, false);
       if (window.STONEHIVE_POIDS) window.STONEHIVE_POIDS.pousser(E, 0.85 * cote);
     }, T + 20);
     // les nains repartent par où ils sont venus
@@ -93,7 +97,8 @@
   var enseignes = document.querySelectorAll('.tete > .enseigne');
   Array.prototype.forEach.call(enseignes, function (E, k) {
     E.classList.add('a-porter');
-    scene.arrivee(E, { haut: HAUT, presse: 0.3 }, function () { if (moinsAnimer.matches) E.classList.remove('a-porter'); else porter(E, k); },
-      function () { E.classList.remove('a-porter'); });
+    var lacher = function () { E.classList.remove('a-porter'); tenir(E, false); };
+    tenir(E, true);
+    scene.arrivee(E, { haut: HAUT, presse: 0.3 }, function () { if (moinsAnimer.matches) lacher(); else porter(E, k); }, lacher);
   });
 })();

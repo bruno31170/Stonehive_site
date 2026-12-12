@@ -60,7 +60,9 @@
     var bouge = false;
     for (var k = 0; k < objets.length; k++) {
       var o = objets[k];
-      if (!o.visible && !o.a && !o.v) continue;
+      if (o.tenu) continue;
+      // (hors de l'écran : il se pose d'un coup, sans qu'on le voie ; sinon la page qui défile le ballotterait sans fin, pour personne)
+      if (!o.visible) { if (o.a || o.v) { o.a = o.v = 0; o.ecrit = 0; o.el.style.setProperty('--balance', 0); } continue; }
       var A = o.r.amplitude * (tel ? 0.5 : 1);
       if (tel && !o.r.telephone) A = 0;
       // la poussée (l'angle compté en amplitudes) : secoué quand la vitesse change (démarrer, freiner) …
@@ -90,5 +92,6 @@
   var abonne = scene.inscrire({ tour: tour, defilement: true });
   // SITE17 : une chiquenaude sur un objet pendu (l'enseigne que les nains viennent d'accrocher, l'image qui se cale) ;
   // force : en amplitudes (1 = il part jusqu'à son amplitude la plus grande)
-  window.STONEHIVE_POIDS = { pousser: function (el, force) { var o = el && el._pend; if (!o) return; o.visible = true; o.v += force * o.w; abonne.reveiller(); } };
+  // SITE20 : tenir(el, true) : l'objet n'est plus balancé (les nains du chantier le tiennent), jusqu'à tenir(el, false)
+  window.STONEHIVE_POIDS = { tenir: function (el, oui) { if (el && el._pend) el._pend.tenu = !!oui; }, pousser: function (el, force) { var o = el && el._pend; if (!o) return; o.visible = true; o.v += force * o.w; abonne.reveiller(); } };
 })();
