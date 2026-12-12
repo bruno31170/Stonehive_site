@@ -1,0 +1,46 @@
+/* SITE16 — les titres forgés (js/forge.js) : le titre arrive blanc-jaune, un coup de marteau, il vire à l'orange, au rouge sombre,
+   puis à sa couleur. 0,9 s en tout (la même durée est écrite dans js/forge.js), le coup à 0,3 s.
+   On n'anime que opacity et transform : la couleur ne change pas, ce sont trois doublures du titre (.forge-couche), posées
+   par-dessus lui le temps de la forge, qui s'effacent l'une après l'autre. Après : tout est retiré, il ne reste rien.
+   Sans js/forge.js aucune de ces classes n'est posée : les titres sont là, froids. */
+@media (prefers-reduced-motion: no-preference) {
+  /* le titre qui approche : déjà chaud (couleur fixe, rien d'animé), et sourd au survol de SITE11 jusqu'à la fin de la forge */
+  h3.a-forger { color: #fff6cf !important; text-shadow: 0 2px 0 #000, 0 0 14px #ffb040, 0 0 30px #ff7a2a !important; transition: none !important; }
+  .chronique h3.a-forger { color: #fff2b8 !important; text-shadow: 0 0 2px #8c2415, 0 0 3px #8c2415, 0 0 12px #ff7a2a, 0 0 24px #ff9a3a !important; }
+  h3.forge-en-cours { position: relative; transition: none !important; }
+  h3.forge-fige { transition: none !important; }
+  :is(h3.a-forger, h3.forge-en-cours) .l { animation: none !important; }
+
+  /* le vrai titre reste caché sous les doublures jusqu'à ce que la dernière commence à s'effacer */
+  h3.forge-en-cours > .lettres { animation: forge-fond 0.9s linear both; }
+  @keyframes forge-fond { 0%, 60% { opacity: 0; } 61%, 100% { opacity: 1; } }
+
+  /* les trois doublures, de dessus en dessous : blanc-jaune, orange, rouge sombre ; écrasées ensemble par le coup */
+  .forge-chauffe { position: absolute; inset: 0; pointer-events: none; transform-origin: 50% 100%; animation: forge-ecraser 0.9s linear both; }
+  .forge-couche { position: absolute; inset: 0; will-change: opacity; }
+  .forge-couche.c1 { z-index: 3; color: #fff6cf; text-shadow: 0 2px 0 #000, 0 0 14px #ffb040, 0 0 30px #ff7a2a; animation: forge-blanc 0.9s linear both; }
+  .forge-couche.c2 { z-index: 2; color: #ff9a3a; text-shadow: 0 2px 0 #000, 0 0 12px #e0662a; animation: forge-orange 0.9s linear both; }
+  .forge-couche.c3 { z-index: 1; color: #a3331c; text-shadow: 0 2px 0 #000; animation: forge-rouge 0.9s linear both; }
+  /* (sur le parchemin de la chronique : les mêmes chaleurs, cernées de rouge pour rester lisibles sur le clair) */
+  .chronique .forge-couche.c1 { color: #fff2b8; text-shadow: 0 0 2px #8c2415, 0 0 3px #8c2415, 0 0 12px #ff7a2a, 0 0 24px #ff9a3a; }
+  .chronique .forge-couche.c2 { color: #e8601c; text-shadow: 0 0 2px #8c241580, 0 0 10px #ff9a3a99; }
+  .chronique .forge-couche.c3 { color: #8c2415; text-shadow: none; }
+  @keyframes forge-blanc { 0%, 37% { opacity: 1; } 55%, 100% { opacity: 0; } }
+  @keyframes forge-orange { 0%, 55% { opacity: 1; } 76%, 100% { opacity: 0; } }
+  @keyframes forge-rouge { 0%, 74% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes forge-ecraser { 0%, 32% { transform: none; animation-timing-function: ease-out; } 35% { transform: scale(1.035, 0.8); animation-timing-function: ease-out; }
+    46% { transform: scale(0.992, 1.05); animation-timing-function: ease-in-out; } 56%, 100% { transform: none; } }
+
+  /* le marteau du jeu : il se lève, tombe (le coup à 0,3 s), rebondit et s'en va ; il tourne autour du bout de son manche */
+  .forge-marteau { position: absolute; z-index: 4; width: 92px; height: 93px; pointer-events: none; background: url('../images/marteau.webp') 0 0 / 92px 93px no-repeat;
+    image-rendering: pixelated; transform-origin: 6px 86px; filter: drop-shadow(0 4px 3px #00000090); animation: forge-frapper 0.9s linear both; }
+  @keyframes forge-frapper {
+    0% { opacity: 0; transform: rotate(-38deg); animation-timing-function: ease-out; }
+    7% { opacity: 1; }
+    21% { opacity: 1; transform: rotate(-64deg); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4); }
+    33.3% { opacity: 1; transform: rotate(45deg); animation-timing-function: ease-out; }
+    36% { opacity: 1; transform: rotate(47deg); animation-timing-function: ease-out; }
+    50% { opacity: 1; transform: rotate(14deg); animation-timing-function: ease-in-out; }
+    66% { opacity: 1; transform: rotate(-12deg); }
+    82%, 100% { opacity: 0; transform: rotate(-30deg); } }
+}

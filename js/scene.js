@@ -18,11 +18,12 @@
   function reveiller() { if (!enMarche) { enMarche = true; requestAnimationFrame(tour); } }
 
   function tour(t) {
-    var dt = tAvant ? Math.min(0.05, (t - tAvant) / 1000) : 1 / 60;
+    var vrai = tAvant ? (t - tAvant) / 1000 : 1 / 60; // (le vrai temps depuis l'image d'avant : la vitesse se compte avec lui)
+    var dt = Math.min(0.05, vrai);
     tAvant = t;
     var y = window.scrollY;
     // la vitesse instantanée, lissée (exponentielle) : un défilement à la molette arrive par saccades, le poids ne doit pas trembler
-    var vi = dt ? (y - yAvant) / dt : 0;
+    var vi = vrai ? (y - yAvant) / vrai : 0; // (SITE16 : pas avec dt, borné à 50 ms : une image lente faisait croire à un défilement rapide)
     v += (vi - v) * (1 - Math.exp(-dt / LISSAGE));
     yAvant = y;
     etat.t = t; etat.dt = dt; etat.y = y; etat.v = v; etat.h = window.innerHeight;

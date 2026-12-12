@@ -1,0 +1,12 @@
+/* SITE16 — le texte gravé (js/gravure.js) : les lettres des phrases courtes se creusent une à une, de gauche à droite.
+   On n'anime que opacity et transform : chaque lettre tombe dans la pierre (elle arrive un peu grande et haute, s'enfonce, se pose).
+   --g : le moment de la lettre, posé par js/gravure.js. La poussière est dessinée par js/etincelles.js.
+   Sans js/gravure.js aucune de ces classes n'est posée : les phrases sont là, entières. */
+@media (prefers-reduced-motion: no-preference) {
+  /* la phrase attend son arrivée : pas encore gravée */
+  .a-graver .l { opacity: 0; }
+  /* (0,19 s par lettre : la même durée est écrite dans js/gravure.js ; plus forte que le survol de SITE11, qui ne s'arme qu'après) */
+  .grave-en-cours .l { animation: graver 0.19s cubic-bezier(0.3, 0.7, 0.4, 1) var(--g, 0ms) both !important; }
+  @keyframes graver { 0% { opacity: 0; transform: translateY(-0.16em) scale(1.22); } 45% { opacity: 1; transform: translateY(0.05em) scale(0.95); }
+    100% { opacity: 1; transform: none; } }
+}
