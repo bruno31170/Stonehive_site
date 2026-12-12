@@ -102,8 +102,8 @@ canvas.foule { width: calc(100% + 32px); margin-left: -16px; margin-right: -16px
 .roche-nom:empty { display: none; }
 .roche-nom::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -2px; border: 1px solid #000; outline: 1px solid #ffffff26;
   background: var(--teinte) var(--img) 0 0 / 48px 48px; }
-/* le rail de la jauge : les couches traversées, de la neige au magma (un cinquième du rail par étage) */
-.jauge-rail { width: 8px; background: linear-gradient(#8fa0b8, #5d6f8a 12%, #2e2216 17%, #2e2216 21%, #6b5233 22%, #6b5233 33%, #6a665a 34%, #6a665a 51%, #3d4756 52%, #3d4756 66%,
+/* le fond du puits de la cage : les couches traversées, de la neige au magma (un cinquième du puits par étage) */
+.jauge-rail { background: linear-gradient(#8fa0b8, #5d6f8a 12%, #2e2216 17%, #2e2216 21%, #6b5233 22%, #6b5233 33%, #6a665a 34%, #6a665a 51%, #3d4756 52%, #3d4756 66%,
   #8a8784 67%, #8a8784 73%, #6b5858 74%, #6b5858 90%, #34343a 91%, #34343a 96%, #1a1326 96.5%, #1a1326 98%, #e0662a 98.5%); }
 
 @media (max-width: 820px) {

@@ -201,23 +201,15 @@ canvas.nains { display: block; width: 100%; height: 100%; }
 canvas.foule { height: 190px; margin-top: 26px; background: linear-gradient(transparent, #000000b0); }
 .tresor::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(var(--fer), var(--fer-sombre)); border-top: 1px solid var(--fer-clair); }
 
-/* ── La jauge de profondeur et le compteur, sur le côté ── */
+/* ── La jauge de profondeur et le compteur, sur le côté (le puits et sa cage : style/cage.css) ── */
 .jauge { position: fixed; z-index: 20; left: 22px; top: 50%; transform: translateY(-50%); pointer-events: none; opacity: 0; transition: opacity 0.5s; }
-.jauge.visible { opacity: 1; }
-.jauge-rail { position: relative; height: min(300px, 44vh); width: 6px; display: flex; flex-direction: column; justify-content: space-between;
-  background: linear-gradient(90deg, var(--fer-sombre), var(--fer) 50%, var(--fer-sombre)); border: 1px solid #000; border-radius: 3px; box-shadow: 0 2px 8px #000; }
-.jauge-cran { position: relative; left: 18px; height: 0; white-space: nowrap; font: 700 12px/0 var(--police-titres); letter-spacing: 0.12em; text-transform: uppercase;
-  color: #a8977e99; text-shadow: 0 1px 3px #000, 0 0 6px #000; transition: color 0.3s; }
-.jauge-cran::before { content: ''; position: absolute; left: -22px; top: -1px; width: 12px; height: 2px; background: var(--fer-clair); box-shadow: 0 1px 0 #000; }
-.jauge-cran.ici { color: var(--or); }
-.jauge-curseur { position: absolute; left: 50%; top: calc(var(--p, 0) * 100%); width: 16px; height: 16px; margin: -8px 0 0 -8px; transform: rotate(45deg);
-  background: linear-gradient(135deg, #ffe6a6, #e0a040); border: 2px solid #2c1c0b; box-shadow: 0 0 14px #f0c36ab0; }
-.compteur { margin: 26px 0 0 -6px; display: inline-block; padding: 7px 12px 6px; font: 400 16px/1 var(--police-texte); color: var(--text); white-space: nowrap;
+/* (au clavier, un palier du puits atteint avec Tab fait apparaître la jauge, même en haut de la page) */
+.jauge.visible, .jauge:focus-within { opacity: 1; }
+.compteur { margin: 18px 0 0 -6px; display: inline-block; padding: 7px 12px 6px; font: 400 16px/1 var(--police-texte); color: var(--text); white-space: nowrap;
   background: var(--plaque-fond); border: 1px solid var(--bord-ext); border-radius: var(--arrondi-2); box-shadow: var(--plaque-relief); }
 .compteur b { font: 700 19px/1 var(--police-titres); color: var(--or); font-variant-numeric: tabular-nums; margin-right: 2px; }
 
-/* écrans moyens : plus de place pour les noms des étages à côté du rail → le rail seul et le compteur */
-@media (max-width: 1500px) { .jauge-cran { font-size: 0; } .jauge { left: 14px; } }
+@media (max-width: 1500px) { .jauge { left: 14px; } }
 
 /* ── Téléphone ── */
 @media (max-width: 820px) {
@@ -226,9 +218,8 @@ canvas.foule { height: 190px; margin-top: 26px; background: linear-gradient(tran
   .point:nth-of-type(even) .point-texte { text-align: left; }
   .point:nth-of-type(even) .point-texte h3::after { margin-left: 0; }
   main .etage { padding-bottom: 80px; }
-  /* la jauge devient une petite plaque en bas : le compteur seul, avec le rail couché au-dessus */
+  /* la jauge devient une petite plaque en bas : le compteur ; le puits, plus fin, longe le bord de l'écran (style/cage.css) */
   .jauge { left: 10px; top: auto; bottom: 10px; transform: none; }
-  .jauge-rail { display: none; }
   .compteur { margin: 0; }
   .atouts li { padding-left: 76px; }
   .atouts li::before { width: 62px; }

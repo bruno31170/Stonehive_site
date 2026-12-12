@@ -1,4 +1,4 @@
-// SITE05 — la descente : la jauge de profondeur (quel étage), le compteur de nains (10 en haut, 10 000 au fond),
+// SITE05 — la descente : à quel étage on est (le puits de la cage d'ascenseur le montre : style/cage.css, js/cage.js), le compteur de nains (10 en haut, 10 000 au fond),
 // les parties qui apparaissent quand on y arrive, et la neige du sommet. Rien d'indispensable : sans ce fichier, la page se lit.
 (function () {
   'use strict';
@@ -6,7 +6,8 @@
   var etages = Array.prototype.slice.call(document.querySelectorAll('[data-etage]'));
   var jauge = document.querySelector('.jauge');
   var crans = document.querySelectorAll('.jauge-cran');
-  var curseur = document.querySelector('.jauge-curseur');
+  var etat = window.STONEHIVE_ETAGE = { p: 0, ici: 0 }; // (pour js/cage.js)
+  var ecritAvant = '';
   var compteur = document.getElementById('compteur');
 
   // le nombre de nains pour une profondeur p (0 = sommet, 1 = fond) : il grossit comme un fort, lentement puis très vite
@@ -30,7 +31,7 @@
     var fond = etages[etages.length - 1];
     if (fond) total = Math.min(total, fond.offsetTop);
     var p = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0;
-    // l'étage : le dernier dont le haut a passé le milieu de l'écran ; entre deux étages, le curseur glisse
+    // l'étage : le dernier dont le haut a passé le milieu de l'écran ; entre deux étages, la cage glisse
     var ici = 0, part = 0;
     for (var k = 0; k < etages.length; k++) {
       var r = etages[k].getBoundingClientRect();
@@ -38,9 +39,11 @@
     }
     if (p >= 0.995) { ici = etages.length - 1; part = 0; }
     var position = Math.min(1, (ici + part) / (etages.length - 1));
-    if (curseur) curseur.style.setProperty('--p', position.toFixed(4));
+    // (où la cage doit être, de 0 au sommet à 1 au trésor : js/cage.js la fait suivre en douceur)
+    etat.p = position; etat.ici = ici;
     for (var c = 0; c < crans.length; c++) crans[c].classList.toggle('ici', c === ici);
-    if (compteur) compteur.textContent = ecrire(nains(p));
+    var nombre = ecrire(nains(p));
+    if (compteur && nombre !== ecritAvant) { ecritAvant = nombre; compteur.textContent = nombre; } // (écrit seulement quand il change)
     if (jauge) jauge.classList.toggle('visible', window.scrollY > h * 0.35);
   }
   // (SITE14 : appelée par l'horloge commune à chaque image où la page a défilé ; une information, pas un mouvement : même avec « moins d'animations »)

@@ -124,7 +124,7 @@ a[href], button, .plaque, .zone, .descendre { cursor: url('../images/curseurs/ma
   @keyframes etinceler { 0% { opacity: 0; transform: translateY(4px) scaleX(0.9); } 18% { opacity: 1; } 100% { opacity: 0; transform: translateY(-54px) scaleX(1.25); } }
   @keyframes etinceler-bas { 0% { opacity: 0; transform: translateY(0) scaleX(1); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-110px) scaleX(1.4); } }
 
-  /* ── La jauge : le compteur se dresse, le losange tourne, la pastille de roche aussi ── */
+  /* ── La jauge : le compteur se dresse, le nain de la cage sautille, la pastille de roche tourne ── */
   .compteur { transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1), border-color 0.3s, box-shadow 0.3s; transform-origin: 0 50%; }
   .compteur:hover { transform: scale(1.14) rotate(-2deg); border-color: var(--or); box-shadow: var(--plaque-relief), 0 0 18px #f0c36a80; }
   .compteur b { display: inline-block; transition: text-shadow 0.3s, transform 0.3s; }
@@ -133,8 +133,7 @@ a[href], button, .plaque, .zone, .descendre { cursor: url('../images/curseurs/ma
   .compteur:hover .roche-nom::before { transform: rotate(180deg) scale(1.3); }
   .roche-nom { transition: color 0.3s; }
   .compteur:hover .roche-nom { color: var(--or); }
-  .jauge:has(.compteur:hover) .jauge-curseur { animation: tourner 1.1s linear infinite; }
-  @keyframes tourner { from { transform: rotate(45deg); } to { transform: rotate(405deg); } }
+  .jauge:has(.compteur:hover) .cage-nain { animation: cage-sautille 0.5s ease-in-out infinite; }
 
   /* ── Les strates (SITE10) : les filons luisent, les pierres grossissent et scintillent vite, le magma s'avive ── */
   .filon { transition: filter 0.35s; }

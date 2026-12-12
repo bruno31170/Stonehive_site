@@ -1,0 +1,151 @@
+/* SITE15 — la cage d'ascenseur (idée 12 du créateur) : la jauge de profondeur est un puits de mine. Deux montants de bois,
+   au fond les couches de roche traversées (style/strates.css), six paliers avec leur lanterne (celle de l'étage où l'on est
+   s'allume ; un clic y descend), et une cage de bois et de fer pendue à sa corde, un nain du jeu dedans, avec sa poulie et son
+   contrepoids. Assemblée des matières du site (images/matieres/) et de la planche des nains (images/nains.webp) : aucun dessin neuf.
+   Le dessin ici est celui de la cage EN HAUT du puits. js/cage.js la descend à l'étage dit par js/descente.js, en posant
+   translate / scale / rotate sur cinq pièces seulement (le porteur de la cage, sa corde, le contrepoids, sa corde, la poulie),
+   chacune sur son calque : rien n'est recalculé ni repeint ailleurs. Sans js/cage.js, la cage reste en haut ; les lanternes
+   des paliers, elles, disent toujours l'étage.
+   Le balancement vient de js/poids.js (--balance, le même pendule que les enseignes). */
+
+.puits {
+  --course-n: 340;                          /* la hauteur du trajet de la cage, en points (un nombre : il sert aussi aux échelles) */
+  --course: calc(var(--course-n) * 1px);
+  --mou: 14;                                /* la longueur de corde entre la poulie et le crochet quand la cage est en haut */
+  --tete: 86px;                             /* du haut du puits au plancher de la cage quand elle est en haut */
+  position: relative; display: block; width: 50px; height: calc(var(--tete) + var(--course) + 10px);
+}
+@media (max-height: 780px) { .puits { --course-n: 260; } }
+@media (max-height: 620px) { .puits { --course-n: 180; } }
+@media (max-height: 480px) { .puits { --course-n: 110; } }
+.puits-decor { position: absolute; inset: 0; pointer-events: none; }
+.puits-decor * { position: absolute; display: block; }
+
+/* le fond du puits (ses couleurs de roche viennent de style/strates.css), dans l'ombre */
+.jauge-rail { left: 6px; right: 6px; top: 8px; bottom: 4px; box-shadow: 0 2px 10px #000; }
+.jauge-rail::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #000000d9, #00000073 35%, #00000073 65%, #000000d9); box-shadow: inset 0 0 0 1px #000; }
+/* les deux montants de bois, cerclés de fer en haut et en bas */
+.montant { left: 0; top: 6px; bottom: 2px; width: 7px; background: linear-gradient(90deg, #ffdca026, transparent 40%, #00000066), var(--img-bois) 0 0 / 64px 64px;
+  border: 1px solid var(--bord-ext); border-radius: 1px; box-shadow: 0 2px 6px #000000c0; }
+.montant.droit { left: auto; right: 0; }
+.montant::before, .montant::after { content: ''; position: absolute; left: -2px; right: -2px; height: 4px; background: linear-gradient(var(--fer-clair), var(--fer) 45%, var(--fer-sombre)); border: 1px solid #000; border-radius: 1px; }
+.montant::before { top: 30px; }
+.montant::after { bottom: 12px; }
+/* la traverse du haut, et la poulie qui tourne quand la corde file */
+.puits-tete { left: -7px; right: -7px; top: 0; height: 11px; background: linear-gradient(#ffdca033, transparent 35%, #00000059), var(--img-bois) 0 0 / 64px 64px;
+  border: 1px solid var(--bord-ext); border-radius: 2px; box-shadow: var(--ombre-1); }
+.puits-tete::before { content: ''; position: absolute; left: 24px; top: 8px; width: 3px; height: 12px; background: linear-gradient(90deg, var(--fer-clair), var(--fer-sombre)); border: 1px solid #000; border-top: 0; }
+.poulie { left: 18.5px; top: 12.5px; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--fer-clair); box-sizing: border-box;
+  background: radial-gradient(circle, #d8dbe0 0 1.2px, #000 1.3px 2.2px, transparent 2.3px), conic-gradient(#8a6a3a 0 7%, #2f2010 7% 25%, #8a6a3a 25% 32%, #2f2010 32% 50%, #8a6a3a 50% 57%, #2f2010 57% 75%, #8a6a3a 75% 82%, #2f2010 82%);
+  box-shadow: 0 0 0 1px #000, 0 2px 4px #000; will-change: transform; }
+/* le seuil de pierre, tout en bas */
+.puits-seuil { left: -2px; right: -2px; top: calc(var(--tete) + var(--course)); height: 9px; background: linear-gradient(#6a665a, #34343a 40%, #1a1b1e); border: 1px solid #000; border-radius: 1px 1px 3px 3px; box-shadow: 0 3px 8px #000; }
+
+/* le contrepoids, au fond du puits : il monte quand la cage descend */
+.contrepoids { left: 8px; top: 34px; width: 10px; height: 22px; background: linear-gradient(90deg, #4a4d53, #2a2c30 60%, #141518); border: 1px solid #000; border-radius: 1px;
+  box-shadow: inset 0 3px 0 -1px #6f747c, inset 0 -3px 0 -1px #0a0a0c; translate: 0 calc(var(--course) + 28px); will-change: transform; }
+.contrepoids-corde { left: 3px; bottom: 100%; width: 2px; height: 100px; background: linear-gradient(90deg, #2a1d0e, #7a6238);
+  transform-origin: 50% 100%; scale: 1 calc((42 + var(--course-n)) / 100); will-change: transform; }
+
+/* ce qui pend à la poulie : la corde et la cage (js/poids.js les balance d'un bloc autour de la poulie) */
+.cage-pendule { left: 25px; top: 20px; width: 0; height: 0; transform-origin: 0 0; }
+.cage-porteur { left: 0; top: 0; will-change: transform; }
+/* la corde : un brin de 100 points, étiré de la poulie au crochet */
+.cage-corde { left: -1.5px; top: calc(var(--mou) * 1px - 100px); width: 3px; height: 100px; background: linear-gradient(90deg, #3b2a14, #c9a86a 45%, #6b5230);
+  transform-origin: 50% 100%; scale: 1 calc(var(--mou) / 100); will-change: transform; }
+/* (la corde qui vibre à l'arrêt brusque est dessinée par js/cage.js sur cette toile ; pendant ce temps le brin droit s'efface) */
+.cage-corde-vive { left: -14px; top: 0; width: 28px; height: calc(var(--course) + var(--mou) * 1px + 4px); }
+.cage-pendule.vibre .cage-corde { opacity: 0; }
+
+/* la cage : un crochet de fer, un toit et un plancher de bois, deux montants, une grille basse, une lampe ; le nain est dedans */
+.cage { left: -19px; top: calc(var(--mou) * 1px); width: 38px; height: 52px; transform-origin: 50% 3px; filter: drop-shadow(0 3px 4px #000000b0); }
+.cage::before { content: ''; position: absolute; left: 14px; top: 0; width: 10px; height: 9px; box-sizing: border-box; border: 2px solid var(--fer-clair); border-radius: 50%; box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #000; }
+.cage::after { content: ''; position: absolute; z-index: 3; left: 0; top: 7px; width: 38px; height: 7px; box-sizing: border-box; background: linear-gradient(#ffdca040, transparent 40%, #00000066), var(--img-bois) 0 0 / 48px 48px;
+  border: 1px solid var(--bord-ext); border-radius: 3px 3px 0 0; }
+.cage-fond { left: 2px; top: 13px; width: 34px; height: 33px; box-sizing: border-box; border: solid #5a3c1e; border-width: 0 3px; outline: 1px solid var(--bord-ext); outline-offset: -1px;
+  background: radial-gradient(circle at 82% 12%, #f0b05059, transparent 62%), #0a0807cc; }
+.cage-fond::after { content: ''; position: absolute; z-index: 3; left: -5px; top: 33px; width: 38px; height: 6px; box-sizing: border-box; background: linear-gradient(#ffdca033, transparent 40%, #00000080), var(--img-bois) 10px 20px / 48px 48px;
+  border: 1px solid var(--bord-ext); border-bottom: 2px solid var(--fer); border-radius: 0 0 2px 2px; }
+/* le nain : le cinquième de la planche du jeu (casque de fer, barbe rousse), toujours le même ; son dessin n'est demandé que
+   lorsque le puits se montre (la planche est aussi celle des galeries) */
+.cage-nain { z-index: 1; left: 2px; top: 12px; width: 34px; height: 34px; background: 0 0 / 272px 102px no-repeat; background-position: -136px 0; }
+.jauge:is(.visible, :focus-within) .cage-nain { background-image: url('../images/nains.webp'); }
+.cage-grille { z-index: 2; left: 5px; top: 32px; width: 28px; height: 14px; background: linear-gradient(#b9bec6, #4a4d53) 0 0 / 100% 2px no-repeat, repeating-linear-gradient(90deg, transparent 0 5px, #101113e6 5px 6.5px, #6f747c 6.5px 7px) 2px 2px / 100% 100% no-repeat; }
+.cage-lampe { z-index: 4; left: 28px; top: 14px; width: 4px; height: 5px; background: #ffe6a6; border-radius: 1px 1px 2px 2px; box-shadow: 0 -2px 0 -1px #1a1b1e, 0 0 5px 2px #f0a040d9, 0 0 14px 6px #f0a04059; }
+
+/* ── Les paliers : une planche qui dépasse du montant, une lanterne dessus, le nom de l'étage à côté ; un clic y descend ── */
+.jauge-cran { position: absolute; z-index: 2; left: 44px; top: calc(var(--tete) + var(--course) * var(--k, 0) / 5 - 26px); width: 30px; height: 32px; text-decoration: none; pointer-events: none; border-radius: 3px; }
+.jauge:is(.visible, :focus-within) .jauge-cran { pointer-events: auto; }
+.jauge-cran:nth-of-type(2) { --k: 1; } .jauge-cran:nth-of-type(3) { --k: 2; } .jauge-cran:nth-of-type(4) { --k: 3; }
+.jauge-cran:nth-of-type(5) { --k: 4; } .jauge-cran:nth-of-type(6) { --k: 5; }
+.jauge-cran::before { content: ''; position: absolute; left: 6px; top: 26px; width: 17px; height: 4px; box-sizing: border-box; background: linear-gradient(#ffdca040, #00000059), var(--img-bois) 0 0 / 48px 48px; border: 1px solid var(--bord-ext); border-radius: 0 2px 2px 0; box-shadow: 0 2px 3px #000000c0; }
+.lanterne { position: absolute; left: 13px; top: 13px; width: 8px; height: 13px; box-sizing: border-box; background: linear-gradient(#1a1b1e 0 2px, #3a2a16 2px 9px, #1a1b1e 9px); border: 1px solid #000; border-radius: 3px 3px 1px 1px; box-shadow: 0 0 0 0.5px #6f747c80; }
+.lanterne::before { content: ''; position: absolute; left: 1px; top: -4px; width: 4px; height: 3px; box-sizing: border-box; border: 1px solid var(--fer-clair); border-bottom: 0; border-radius: 3px 3px 0 0; }
+/* la flamme : une lumière déjà dessinée, qu'on montre ou non (opacité seule) */
+.lanterne::after { content: ''; position: absolute; left: 0; top: 2px; width: 6px; height: 7px; background: radial-gradient(circle at 50% 60%, #fff6d8, #ffd27a 55%, #f0a040); box-shadow: 0 0 7px 3px #f0b050e0, 0 0 22px 9px #f0a04066; opacity: 0; transition: opacity 0.5s; }
+.jauge-cran.ici .lanterne::after { opacity: 1; }
+.jauge-cran:is(:hover, :focus-visible):not(.ici) .lanterne::after { opacity: 0.55; }
+.jauge-cran span { position: absolute; left: 36px; top: 19px; white-space: nowrap; font: 700 12px/1 var(--police-titres); letter-spacing: 0.12em; text-transform: uppercase;
+  color: #a8977eb0; text-shadow: 0 1px 3px #000, 0 0 6px #000; transition: color 0.3s, opacity 0.25s, transform 0.25s; }
+.jauge-cran.ici span, .jauge-cran:is(:hover, :focus-visible) span { color: var(--or); }
+/* écrans moyens : pas la place pour les noms à côté du puits → le nom n'apparaît qu'au survol ou au clavier, sur une petite plaque */
+@media (max-width: 1500px) {
+  .jauge-cran span { left: 30px; top: 11px; padding: 7px 10px 6px; color: var(--or); background: #0d0b0aeb; border: 1px solid #ffe8c833; border-radius: var(--arrondi-2); box-shadow: var(--ombre-2);
+    opacity: 0; transform: translateX(-6px); pointer-events: none; }
+  .jauge-cran:is(:hover, :focus-visible) span { opacity: 1; transform: none; }
+}
+
+/* grands écrans : la marge est large, le puits et sa cage sont dessinés un tiers plus grands */
+@media (min-width: 1501px) and (min-height: 860px) { .puits { zoom: 1.35; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* le balancement (js/poids.js) : la corde et la cage autour de la poulie, et la cage un peu plus, autour de son crochet */
+  .cage-pendule.pend { rotate: calc(var(--balance) * 1deg); will-change: transform; }
+  .cage.pend { rotate: calc(var(--balance) * 1deg); will-change: transform; }
+  /* la flamme du palier où l'on est, et la lampe de la cage, tremblent à peine */
+  .jauge.visible .jauge-cran.ici .lanterne::after { animation: cage-flamme 2.3s ease-in-out infinite; }
+  .jauge.visible .cage-lampe { animation: cage-flamme 1.7s ease-in-out infinite; }
+  /* au trésor, le nain saute de joie : deux sauts, un temps, et il recommence */
+  .jauge.visible .puits:has(.jauge-cran:last-of-type.ici) .cage-nain { animation: cage-joie 1.7s cubic-bezier(0.3, 0, 0.5, 1) 0.45s infinite; }
+  @keyframes cage-flamme { 0%, 100% { opacity: 1; } 38% { opacity: 0.8; } 55% { opacity: 0.95; } 72% { opacity: 0.74; } }
+  @keyframes cage-joie { 0%, 46%, 100% { transform: none; } 9% { transform: translateY(-8px) rotate(-7deg); } 18% { transform: none; } 21% { transform: scale(1.06, 0.92); } 24% { transform: none; }
+    32% { transform: translateY(-6px) rotate(6deg); } 40% { transform: none; } 43% { transform: scale(1.05, 0.94); } }
+  /* (le survol du compteur, style/survol.css : le nain sautille) */
+  @keyframes cage-sautille { 0%, 100% { transform: none; } 45% { transform: translateY(-5px); } }
+  .cage-nain { transform-origin: 50% 100%; }
+}
+
+/* ── Téléphone et écrans moyens (moins de 1 340 points de large : la marge est trop étroite pour le grand puits, il couvrirait
+      le texte) : un puits plus fin dans la marge, une petite cage, pas de contrepoids, des paliers qu'on ne touche pas (rien sous
+      le doigt). Au téléphone il est collé au bord de l'écran, et js/poids.js ne le balance pas. ── */
+@media (max-width: 1340px) {
+  .puits { --course-n: 300; --mou: 6; --tete: 30px; left: -12px; width: 10px; height: calc(var(--tete) + var(--course) + 4px); }
+  .jauge-rail { left: 2px; right: 2px; top: 3px; bottom: 1px; }
+  .montant { top: 2px; bottom: 0; width: 2px; border: 0; background: #6b4a27; box-shadow: 0 0 0 0.5px #000; }
+  .montant::before, .montant::after { content: none; }
+  .puits-tete { left: -1px; right: -1px; height: 3px; border-width: 0.5px; }
+  .puits-tete::before { content: none; }
+  .poulie { left: 3px; top: 3px; width: 6px; height: 6px; border-width: 1px; background: #2f2010; }
+  .puits-seuil { left: -1px; right: -1px; height: 4px; }
+  .contrepoids, .cage-corde-vive, .cage-grille { display: none; }
+  .cage-pendule { left: 5px; top: 6px; }
+  .cage-corde { left: -0.5px; width: 1px; background: #c9a86a; }
+  .cage { left: -7px; width: 14px; height: 18px; transform-origin: 50% 1px; filter: none; }
+  .cage::before { left: 5px; width: 4px; height: 3px; border-width: 1px; box-shadow: none; }
+  .cage::after { top: 2px; width: 14px; height: 3px; border-radius: 1px 1px 0 0; }
+  .cage-fond { left: 0; top: 4px; width: 14px; height: 11px; border-width: 0 1px; outline: 0; background: #0a0807e6; box-shadow: 0 0 0 0.5px #000, 0 0 6px 1px #f0a04073; }
+  .cage-fond::after { left: -1px; top: 11px; width: 14px; height: 3px; border-bottom-width: 1px; }
+  .cage-nain { left: 1px; top: 3px; width: 12px; height: 12px; background-size: 96px 36px; background-position: -48px 0; }
+  .cage-lampe { display: none; }
+  .jauge-cran, .jauge:is(.visible, :focus-within) .jauge-cran { left: 8px; top: calc(var(--tete) + var(--course) * var(--k, 0) / 5 - 6px); width: 7px; height: 7px; pointer-events: none; }
+  .jauge-cran::before { left: 0; top: 5px; width: 5px; height: 2px; border-width: 0.5px; box-shadow: none; }
+  .lanterne { left: 1px; top: 1px; width: 4px; height: 4px; border-width: 0.5px; border-radius: 1px; background: #3a2a16; box-shadow: none; }
+  .lanterne::before { content: none; }
+  .lanterne::after { left: 0; top: 0; width: 3px; height: 3px; box-shadow: 0 0 4px 2px #f0b050e0, 0 0 10px 4px #f0a04059; }
+  .jauge-cran span { opacity: 0; pointer-events: none; }
+}
+@media (max-width: 1340px) and (max-height: 700px) { .puits { --course-n: 230; } }
+@media (max-width: 1340px) and (max-height: 520px) { .puits { --course-n: 150; } }
+@media (max-width: 820px) {
+  .puits { position: fixed; left: 2px; top: 46%; margin-top: calc((var(--tete) + var(--course)) / -2); }
+}

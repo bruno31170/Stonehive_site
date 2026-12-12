@@ -28,10 +28,11 @@
   <link rel="apple-touch-icon" href="images/icone-180.png">
   <link rel="stylesheet" href="style/couleurs.css">
   <link rel="stylesheet" href="style/page.css">
-  <link rel="stylesheet" href="style/etages.css">
-  <link rel="stylesheet" href="style/strates.css?v=2">
-  <link rel="stylesheet" href="style/survol.css?v=2">
+  <link rel="stylesheet" href="style/etages.css?v=2">
+  <link rel="stylesheet" href="style/strates.css?v=3">
+  <link rel="stylesheet" href="style/survol.css?v=3">
   <link rel="stylesheet" href="style/poids.css">
+  <link rel="stylesheet" href="style/cage.css">
   <link rel="stylesheet" href="style/chantier.css">
   <link rel="stylesheet" href="style/voies.css">
   <link rel="stylesheet" href="style/porte.css">
@@ -52,22 +53,36 @@
     </nav>
   </div>
 
-  <!-- La jauge de profondeur et le compteur de nains (js/descente.js) : décor, les titres des étages disent déjà où l'on est -->
-  <aside class="jauge" aria-hidden="true">
-    <div class="jauge-rail">
-      <span class="jauge-cran" data-t="etage_0"></span>
-      <span class="jauge-cran" data-t="etage_1"></span>
-      <span class="jauge-cran" data-t="etage_2"></span>
-      <span class="jauge-cran" data-t="etage_3"></span>
-      <span class="jauge-cran" data-t="etage_4"></span>
-      <span class="jauge-cran" data-t="etage_5"></span>
-      <i class="jauge-curseur"></i>
-    </div>
-    <p class="compteur"><b id="compteur">10</b> <span data-t="compteur_nains"></span><span class="roche-nom" id="roche-nom"></span></p>
+  <!-- La cage d'ascenseur (SITE15, style/cage.css, js/cage.js) : le puits dit à quel étage on est (js/descente.js), ses paliers y descendent ;
+       la cage, sa corde, sa poulie et son contrepoids sont du décor. Dessous, le compteur de nains et le nom de la roche. -->
+  <aside class="jauge">
+    <nav class="puits" data-t-aria="puits_aria">
+      <div class="puits-decor" aria-hidden="true">
+        <div class="jauge-rail"></div>
+        <i class="montant"></i><i class="montant droit"></i>
+        <i class="contrepoids"><i class="contrepoids-corde"></i></i>
+        <div class="cage-pendule">
+          <canvas class="cage-corde-vive"></canvas>
+          <div class="cage-porteur">
+            <i class="cage-corde"></i>
+            <div class="cage"><i class="cage-fond"></i><i class="cage-nain"></i><i class="cage-grille"></i><i class="cage-lampe"></i></div>
+          </div>
+        </div>
+        <i class="puits-seuil"></i>
+        <div class="puits-tete"><i class="poulie"></i></div>
+      </div>
+      <a class="jauge-cran" href="#sommet"><i class="lanterne"></i><span data-t="etage_0"></span></a>
+      <a class="jauge-cran" href="#salles"><i class="lanterne"></i><span data-t="etage_1"></span></a>
+      <a class="jauge-cran" href="#ateliers"><i class="lanterne"></i><span data-t="etage_2"></span></a>
+      <a class="jauge-cran" href="#profondeurs"><i class="lanterne"></i><span data-t="etage_3"></span></a>
+      <a class="jauge-cran" href="#archives"><i class="lanterne"></i><span data-t="etage_4"></span></a>
+      <a class="jauge-cran" href="#tresor"><i class="lanterne"></i><span data-t="etage_5"></span></a>
+    </nav>
+    <p class="compteur" aria-hidden="true"><b id="compteur">10</b> <span data-t="compteur_nains"></span><span class="roche-nom" id="roche-nom"></span></p>
   </aside>
 
   <!-- Le sommet : la montagne en coupe, vivante (neige, torches, fumée) -->
-  <header class="etage sommet" data-etage="0">
+  <header class="etage sommet" id="sommet" data-etage="0">
     <div class="sommet-fond">
       <div class="sommet-image">
         <img src="images/montagne.webp" srcset="images/montagne-petite.webp 860w, images/montagne.webp 1376w" sizes="(max-width: 640px) 220vw, 100vw" width="1376" height="768" data-t-alt="entree_fond_alt" alt="">
@@ -388,9 +403,10 @@
   <script src="js/musique.js"></script>
   <script src="js/scene.js"></script>
   <script src="js/boucle.js"></script>
-  <script src="js/descente.js?v=2"></script>
+  <script src="js/descente.js?v=3"></script>
+  <script src="js/cage.js"></script>
   <script src="js/nains.js?v=2"></script>
-  <script src="js/poids.js"></script>
+  <script src="js/poids.js?v=2"></script>
   <script src="js/strates.js?v=2"></script>
   <script src="js/survol.js"></script>
   <script src="js/chantier.js"></script>

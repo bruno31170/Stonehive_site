@@ -15,7 +15,10 @@
     enseigne: { choix: '.enseigne', amplitude: 6, periode: 1.15, telephone: true },
     lueur: { choix: '.fenetre .lueur, .sommet .lueur:not(.or):not(.lave)', amplitude: 10, periode: 0.8, telephone: true },
     cadre: { choix: '.point-image', amplitude: 1, periode: 0.7, telephone: false },
-    plaque: { choix: '.compteur', amplitude: 4, periode: 0.9, telephone: false }
+    plaque: { choix: '.compteur', amplitude: 4, periode: 0.9, telephone: false },
+    // SITE15 : la cage d'ascenseur pend à sa corde depuis la poulie, et penche un peu autour de son crochet (style/cage.css)
+    corde: { choix: '.cage-pendule', amplitude: 2.2, periode: 1.5, telephone: false },
+    cage: { choix: '.cage', amplitude: 5, periode: 0.8, telephone: false }
   };
   var CALME = 1.5;          // (s) : le temps pour revenir au calme après l'arrêt (le frottement s'en déduit)
   var VITESSE_PLEINE = 2400; // (px/s) : à cette vitesse de défilement, la poussée est entière

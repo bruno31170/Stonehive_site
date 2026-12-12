@@ -24,6 +24,7 @@ window.STONEHIVE_TEXTES.en = {
   etage_3: 'The depths',
   etage_4: 'The archives',
   etage_5: 'The treasure',
+  puits_aria: 'The floors of the mountain',
   compteur_nains: 'dwarves',
   // SITE10 : la roche traversée, dite sous le compteur (les noms du jeu : data/textes, « roches.* »)
   roche_terre: 'Soil',
