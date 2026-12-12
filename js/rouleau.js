@@ -3,7 +3,7 @@
 // Le parchemin n'est pas repeint : il est derrière une fenêtre (.rouleau-vue) qui descend, pendant que lui remonte d'autant
 // (deux translate opposés, menés par le navigateur) ; sa place dans la page est la même du début à la fin, le texte n'est jamais touché.
 // Une fois par parchemin, quand le visiteur s'est posé et qu'il est en vue (js/scene.js). À la fin : « stonehive-deroule » sur le
-// parchemin (js/plume.js l'attend pour écrire la chronique). Téléphone et économiseur de données : sans nain.
+// parchemin. Téléphone et économiseur de données : sans nain.
 // « Moins d'animations » : rien. Sans ce fichier : les parchemins sont là, déroulés. Style : style/rouleau.css.
 (function () {
   'use strict';

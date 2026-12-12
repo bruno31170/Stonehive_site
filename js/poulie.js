@@ -38,20 +38,29 @@
     poulie.style.left = (l / 2 - 15) + 'px'; poulie.style.top = (-VIDE - 24) + 'px';
     poulie.appendChild(roue);
     var corde = ch.creer('i', 'ch-corde');
-    corde.style.cssText = 'left:' + (l / 2 - 13) + 'px;top:' + (-VIDE - 6) + 'px;height:' + (VIDE + 6 + D) + 'px';
+    corde.style.cssText = 'left:' + (l / 2 - cote * 11 - 2) + 'px;top:' + (-VIDE - 6) + 'px;height:' + (VIDE + 6 + D) + 'px';
     calque.appendChild(corde);
-    var tire = null, brin = null;
+    var tire = null, brins = [], renvoi = null, roue2 = null;
     if (!ch.TELEPHONE.matches && !econome) {
-      // le nain, au coin du bas, tient l'autre brin de la corde
-      var nx = cote > 0 ? l - C - 6 : 6, ny = h - C * 0.42;
+      // la corde fait le tour de l'image (retour du créateur, 2026-12-12) : de la poulie elle file à l'horizontale jusqu'à une
+      // poulie de renvoi plantée au-delà du bord, puis descend tout droit jusqu'au nain, debout à côté du coin du bas.
+      // (pas la place à côté de l'image : le renvoi reste juste à l'intérieur du bord)
+      var place = (cote > 0 ? window.innerWidth - r.right : r.left) >= 35 + C + 8;
+      var xs = cote > 0 ? (place ? l + 22 : l - 35) : (place ? -22 : 35), xv = xs + cote * 13;
+      var y0 = -VIDE - 9, nx = xv - C / 2 + cote * C * 0.18, ny = h - C * 0.42, y1 = ny + C * 0.5;
       tire = ch.nain(ch.dessin(), nx, ny);
       tire.classList.add('ch-tire');
       if (cote > 0) tire.classList.add('gauche');
       tire.style.setProperty('--s', cote);
-      var x0 = l / 2 + 11, y0 = -VIDE - 9, x1 = nx + C / 2 - cote * C * 0.18, y1 = ny + C * 0.5;
-      brin = ch.creer('i', 'ch-corde');
-      brin.style.cssText = 'left:' + (x0 - 2) + 'px;top:' + y0 + 'px;height:' + Math.round(Math.hypot(x1 - x0, y1 - y0)) + 'px;rotate:' + (Math.atan2(x0 - x1, y1 - y0) * 180 / Math.PI).toFixed(2) + 'deg';
-      calque.appendChild(brin);
+      var plat = ch.creer('i', 'ch-corde');
+      plat.style.cssText = 'left:' + (l / 2 - 2) + 'px;top:' + (y0 - 13) + 'px;height:' + Math.round(Math.abs(xs - l / 2)) + 'px;rotate:' + (-cote * 90) + 'deg';
+      var droit = ch.creer('i', 'ch-corde');
+      droit.style.cssText = 'left:' + (xv - 2) + 'px;top:' + y0 + 'px;height:' + Math.round(y1 - y0) + 'px';
+      renvoi = ch.creer('i', 'ch-poulie'); roue2 = ch.creer('i', 'ch-roue');
+      renvoi.style.left = (xs - 15) + 'px'; renvoi.style.top = (-VIDE - 24) + 'px';
+      renvoi.appendChild(roue2);
+      brins = [plat, droit];
+      calque.appendChild(plat); calque.appendChild(droit); calque.appendChild(renvoi);
       calque.appendChild(tire);
     }
     calque.appendChild(poulie);
@@ -69,7 +78,7 @@
       ch.animer(F, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 })
     ];
     ch.animer(corde, images(function (v) { return { scale: '1 ' + ((VIDE + 6 + v) / (VIDE + 6 + D)).toFixed(4) }; }), { duration: T });
-    ch.animer(roue, images(function (v) { return { rotate: (-cote * v * 5) + 'deg' }; }), { duration: T });
+    [roue, roue2].forEach(function (o) { if (o) ch.animer(o, images(function (v) { return { rotate: (-cote * v * 5) + 'deg' }; }), { duration: T }); });
     ch.animer(calque, [{ opacity: 0 }, { opacity: 1 }], { duration: 160 });
 
     // calée : la boucle peut jouer, le cadre tremble un peu (pendule de SITE14), la corde tombe, la poulie s'efface, le nain s'en va
@@ -77,8 +86,8 @@
       monte.forEach(function (a) { a.cancel(); });
       fin(F);
       if (window.STONEHIVE_POIDS) window.STONEHIVE_POIDS.pousser(F, 0.7 * cote);
-      [corde, brin].forEach(function (c) { if (c) ch.animer(c, [{ translate: '0px 0px', opacity: 1 }, { translate: '0px 150px', opacity: 0 }], { duration: 480, easing: 'ease-in' }); });
-      ch.animer(poulie, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 260 });
+      [corde].concat(brins).forEach(function (c) { ch.animer(c, [{ translate: '0px 0px', opacity: 1 }, { translate: '0px 150px', opacity: 0 }], { duration: 480, easing: 'ease-in' }); });
+      [poulie, renvoi].forEach(function (o) { if (o) ch.animer(o, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 260 }); });
       if (tire) {
         tire.classList.remove('ch-tire'); tire.classList.add('marche');
         setTimeout(function () { tire.classList.toggle('gauche', cote < 0); }, 380); // (deux petits sauts de joie, puis il tourne les talons)
