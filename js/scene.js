@@ -56,10 +56,41 @@
     return { reveiller: function () { a.actif = true; reveiller(); } };
   }
 
+  // SITE17 — la règle commune des arrivées (née dans js/gravure.js, SITE16) : une arrivée doit être VUE. On ne la joue que
+  // lorsque le visiteur s'est posé (défilement sous CALME) et que l'élément est monté assez haut à l'écran (son haut au-dessus de
+  // « haut », en part de l'écran, ou l'élément entier visible). S'il lit en défilant doucement sans jamais se poser, on joue
+  // quand même dès que le haut passe « presse » (sinon il verrait passer une place vide).
+  // Sorti par le haut : perdu(true), c'est fini sans jouer ; reparti par le bas : perdu(false), on reguettera.
+  var CALME = 250, DOUX = 900; // (px/s)
+  function attendre(el, o, jouer, perdu) {
+    var essai = setInterval(function () {
+      var r = el.getBoundingClientRect(), h = window.innerHeight, vit = Math.abs(v);
+      if (r.bottom < 0) { clearInterval(essai); perdu(true); return; }
+      if (r.top > h) { clearInterval(essai); perdu(false); return; }
+      if (o.haut && r.top > h * o.haut && r.bottom > h) return;
+      if (vit > CALME && !(o.presse && vit < DOUX && r.top < h * o.presse)) return;
+      clearInterval(essai); jouer();
+    }, 120);
+  }
+  // guetter un élément et jouer son arrivée une seule fois, selon cette règle : arrivee(el, { haut, presse }, jouer, sauter).
+  // « sauter » : l'élément est passé au-dessus de l'écran sans avoir joué (le mettre dans son état final, d'un coup).
+  function arrivee(el, o, jouer, sauter) {
+    var etape = 0; // (0 : on guette ; 1 : il est à l'écran, on attend que le visiteur se pose ; 2 : fini)
+    var guet = new IntersectionObserver(function (vues) {
+      var vue = vues[vues.length - 1];
+      if (etape) return;
+      if (!vue.isIntersecting) { if (vue.boundingClientRect.bottom < 0) { etape = 2; guet.disconnect(); sauter(); } return; }
+      etape = 1;
+      attendre(el, o, function () { etape = 2; guet.disconnect(); jouer(); },
+        function (parti) { if (parti) { etape = 2; guet.disconnect(); sauter(); } else etape = 0; });
+    });
+    guet.observe(el);
+  }
+
   function secouer() { bouge = true; reveiller(); }
   window.addEventListener('scroll', secouer, { passive: true });
   window.addEventListener('resize', secouer);
   if (moinsAnimer.addEventListener) moinsAnimer.addEventListener('change', function () { abonnes.forEach(function (a) { a.actif = true; }); secouer(); });
 
-  window.STONEHIVE_SCENE = { inscrire: inscrire, reveiller: secouer, etat: etat };
+  window.STONEHIVE_SCENE = { inscrire: inscrire, reveiller: secouer, etat: etat, attendre: attendre, arrivee: arrivee };
 })();

@@ -1,0 +1,28 @@
+/* SITE17 — les parchemins déroulés (js/rouleau.js). .rouleau : la place du parchemin dans la page ; .rouleau-vue : la fenêtre
+   derrière laquelle il se déroule (elle descend, lui remonte d'autant : translate seulement). Au repos, ces deux boîtes ne changent
+   rien à la mise en page (marge et remplissage s'annulent : la place pour l'ombre du parchemin). */
+.rouleau { position: relative; }
+.rouleau-vue { --r: 0px; margin: -40px calc(var(--r) * -1) 0; padding: 40px var(--r) 0; }
+@media (min-width: 1100px) { .rouleau-vue { --r: 60px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .rouleau.a-derouler .rouleau-vue { opacity: 0; will-change: transform, opacity; }
+  .rouleau.a-derouler .rouleau-vue > * { will-change: transform; }
+  .rouleau:not(.deroule) .rouleau-vue { overflow: hidden; }
+  /* (l'arrivée de SITE05 ne joue pas en même temps : le parchemin est entier derrière sa fenêtre) */
+  .rouleau:not(.deroule) .rouleau-vue > * { opacity: 1 !important; transition: none !important; }
+  .js-descente .chronique.rouleau-pris { opacity: 1; translate: none; }
+  .chronique.rouleau-pris figcaption { transition: opacity 0.6s; }
+  .chronique.rouleau-pris:not(.rouleau-fait) figcaption { opacity: 0; }
+  .rouleau.deroule-en-cours .rouleau-vue, .rouleau.deroule-en-cours .rouleau-vue > * { will-change: transform; }
+}
+/* le rouleau : un cylindre de parchemin sur sa baguette de bois, posé sur la ligne où le parchemin s'arrête */
+.rouleau-tube { position: absolute; top: -15px; height: 30px; border-radius: 9px; pointer-events: none; will-change: transform, opacity;
+  background: linear-gradient(#fbeec8, #ead7a4 30%, #c9ad74 62%, #7d5f30); box-shadow: 0 0 0 1px #2c1c0b, 0 10px 14px #000000a0; }
+.rouleau-tube::before, .rouleau-tube::after { content: ''; position: absolute; top: 5px; bottom: 5px; width: 12px; border-radius: 4px;
+  background: linear-gradient(#8a5a2c, #5a3a1a 55%, #2c1c0b); box-shadow: 0 0 0 1px #000; }
+.rouleau-tube::before { left: -11px; }
+.rouleau-tube::after { right: -11px; }
+.rouleau > .ch-nain { z-index: 1; will-change: transform, opacity; }
+/* le nain souffle : il se penche deux fois, la main au front */
+.ch-nain.ch-souffle .ch-corps { transform-origin: 50% 100%; animation: ch-souffle 0.26s ease-in-out 2 alternate; }
+@keyframes ch-souffle { to { rotate: 13deg; translate: 0 2px; } }

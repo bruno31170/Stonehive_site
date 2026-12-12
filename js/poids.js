@@ -87,5 +87,8 @@
     }
     return bouge;
   }
-  scene.inscrire({ tour: tour, defilement: true });
+  var abonne = scene.inscrire({ tour: tour, defilement: true });
+  // SITE17 : une chiquenaude sur un objet pendu (l'enseigne que les nains viennent d'accrocher, l'image qui se cale) ;
+  // force : en amplitudes (1 = il part jusqu'à son amplitude la plus grande)
+  window.STONEHIVE_POIDS = { pousser: function (el, force) { var o = el && el._pend; if (!o) return; o.visible = true; o.v += force * o.w; abonne.reveiller(); } };
 })();

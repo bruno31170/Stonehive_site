@@ -1,0 +1,23 @@
+/* SITE17 — les grandes images hissées à la poulie (js/poulie.js). L'image garde sa place dans la page (rien ne saute) : elle est
+   seulement invisible, puis glisse vers le haut (translate) jusqu'à sa place. La poulie, la corde et le nain sont sur un calque
+   posé par-dessus, retiré à la fin. La poulie est dessinée ici, comme celle de la cage (style/cage.css) : bois, fer, quatre rayons. */
+@media (prefers-reduced-motion: no-preference) {
+  /* (déjà sur son calque en attendant : le navigateur la prépare pendant qu'elle approche, pas au moment où elle monte) */
+  .a-hisser { opacity: 0 !important; will-change: transform, opacity; }
+  .hisse-en-cours { will-change: transform, opacity; }
+}
+.ch-calque { position: absolute; z-index: 24; pointer-events: none; }
+.ch-calque > * { position: absolute; }
+/* la poulie : une ferrure plantée dans la roche, et la roue qui tourne */
+.ch-poulie { width: 30px; height: 30px; }
+.ch-poulie::before { content: ''; position: absolute; left: 12px; top: -16px; width: 6px; height: 30px; border-radius: 2px;
+  background: linear-gradient(90deg, #2a2623, #6f675c 45%, #2a2623); box-shadow: 0 0 0 1px #000; }
+.ch-roue { position: absolute; inset: 0; border-radius: 50%; box-sizing: border-box; border: 5px solid #7a5530; outline: 1px solid #000;
+  background: radial-gradient(circle, #8a8f97 0 3px, #000 3px 4px, transparent 4px), conic-gradient(#3a2814 0 8%, #20160b 8% 25%, #3a2814 25% 33%, #20160b 33% 50%, #3a2814 50% 58%, #20160b 58% 75%, #3a2814 75% 83%, #20160b 83%);
+  box-shadow: inset 0 0 0 1px #000, 0 3px 5px #000a; will-change: transform; }
+/* la corde : un brin de chanvre torsadé, étiré ou tourné depuis son haut */
+.ch-corde { width: 4px; transform-origin: 50% 0; border-radius: 2px; background: repeating-linear-gradient(160deg, #d2b27a 0 3px, #8a6a3c 3px 5px);
+  box-shadow: 0 0 0 1px #000000b0; will-change: transform, opacity; }
+/* le nain tire : il se penche en arrière à chaque tirée (--s : de quel côté il est) */
+.ch-nain.ch-tire { transform-origin: 50% 100%; animation: ch-tire 0.25s ease-out 3; }
+@keyframes ch-tire { 55% { rotate: calc(var(--s) * 15deg); translate: calc(var(--s) * 5px) 0; } }

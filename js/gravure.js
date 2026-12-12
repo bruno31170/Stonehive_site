@@ -14,7 +14,6 @@
   var LETTRE = 190;       // (ms) : le temps qu'une lettre met à se creuser (le même est écrit dans style/gravure.css)
   var PAS = 90;           // (ms) : d'une lettre à la suivante, au plus (« 10 000 nains » prend son temps ; une longue phrase va plus vite)
   var VITE = 1000;        // (px/s) : au-delà de cette vitesse de défilement, la gravure attend que le visiteur se pose
-  var CALME = 250;        // (px/s) : en dessous, il s'est posé
   var LIGNE = '-14%';     // la phrase est « arrivée » quand elle passe cette ligne, comptée depuis le bas de l'écran
   var GRAIN = 20;         // (ms) : un grain de poussière toutes les 20 ms sous la lettre en cours
   var POUSSIERE = ['#efe4cc', '#cdbfa8', '#a8977e', '#8a8f97', '#6f675c'];
@@ -121,13 +120,9 @@
   // montée assez haut (« haut », en part de l'écran) pour être vue, puis on grave. Sortie par le haut : c'est fini ; par le bas : on reguettera.
   function patienter(p) {
     p.attend = true;
-    var essai = setInterval(function () {
-      var r = p.bloc.getBoundingClientRect(), h = window.innerHeight;
-      if (r.bottom < 0) { clearInterval(essai); p.attend = false; finir(p); return; }
-      if (r.top > h) { clearInterval(essai); p.attend = false; return; }
-      if (Math.abs(scene.etat.v) > CALME || (p.haut && r.top > h * p.haut && r.bottom > h)) return;
-      clearInterval(essai); p.attend = false; graver(p);
-    }, 120);
+    // (SITE17 : la règle est dans js/scene.js, commune à toutes les arrivées)
+    scene.attendre(p.bloc, { haut: p.haut }, function () { p.attend = false; graver(p); },
+      function (parti) { p.attend = false; if (parti) finir(p); });
   }
 
   // la phrase arrive. Tout en haut de la page, on attend que la porte soit ouverte et la fenêtre « site en construction » fermée.

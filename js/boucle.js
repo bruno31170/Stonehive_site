@@ -43,13 +43,19 @@
       var cadre = vue.target;
       if (vue.isIntersecting) {
         if (!cadre._boucle) cadre._boucle = poser(cadre, cadre.id === 'boucle' ? 'boucle' : cadre.getAttribute('data-boucle'));
-        if (!moinsAnimer.matches) jouer(cadre._boucle);
+        cadre._vue = true;
+        // (SITE17 : tant que l'image est hissée à la poulie, js/poulie.js, la boucle attend qu'elle soit calée)
+        if (!moinsAnimer.matches && !cadre.closest('.a-hisser, .hisse-en-cours')) jouer(cadre._boucle);
       } else if (cadre._boucle) {
+        cadre._vue = false;
         cadre._boucle.pause();
       }
     });
   }, { rootMargin: '200px 0px' });
-  document.querySelectorAll('#boucle, [data-boucle]').forEach(function (c) { guet.observe(c); });
+  document.querySelectorAll('#boucle, [data-boucle]').forEach(function (c) {
+    guet.observe(c);
+    c.addEventListener('stonehive-cale', function () { if (c._vue && c._boucle && !moinsAnimer.matches) jouer(c._boucle); });
+  });
 
   // demande de moins d'animations en cours de visite : les boucles s'arrêtent et les images fixes reviennent
   var arreter = function (e) { if (e.matches) videos.forEach(function (v) { v.pause(); v.classList.remove('joue'); }); };

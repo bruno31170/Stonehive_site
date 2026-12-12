@@ -1,0 +1,24 @@
+/* SITE17 — les nains du chantier (js/chantier-nains.js) : les vignettes des nains du jeu, communes aux enseignes portées,
+   aux images hissées (style/poulie.css) et aux parchemins déroulés (style/rouleau.css) ; et les enseignes d'étage portées.
+   On n'anime que transform (translate, rotate, scale) et opacity. Rien avec « moins d'animations » : tout est à sa place. */
+.tete { position: relative; z-index: 2; }
+
+/* un nain : la planche du jeu (8 par ligne, 3 lignes), réduite à sa taille des galeries ; une ombre sous les pieds */
+.ch-nain { position: absolute; width: var(--c); height: var(--c); pointer-events: none; }
+.ch-nain::before { content: ''; position: absolute; left: 26%; right: 26%; bottom: -1%; height: 10%; border-radius: 50%; background: #00000047; }
+.ch-corps { position: absolute; inset: 0; background: url('../images/nains.webp') 0 0 / calc(var(--c) * 8) calc(var(--c) * 3) no-repeat; }
+.ch-nain.gauche .ch-corps { scale: -1 1; }
+/* le pas du jeu : un petit saut d'un huitième de case à chaque pas */
+.ch-nain.marche .ch-corps { animation: ch-pas 0.13s ease-out infinite alternate; }
+@keyframes ch-pas { from { translate: 0 0; } to { translate: 0 calc(var(--c) * -0.125); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* l'enseigne attend ses porteurs ; portée, elle passe devant eux et ses chaînes ne sont pas encore accrochées */
+  .enseigne.a-porter { opacity: 0; will-change: transform, opacity; }
+  .enseigne.porte-en-cours { z-index: 1; will-change: transform, opacity; }
+  .enseigne.porte-en-cours::before, .enseigne.porte-en-cours::after { opacity: 0; }
+  /* accrochée : les maillons se tendent */
+  .enseigne.ch-accroche::before, .enseigne.ch-accroche::after { transform-origin: 50% 0; animation: ch-maillons 0.22s ease-out both; }
+}
+@keyframes ch-maillons { from { opacity: 0; scale: 1 0.8; } to { opacity: 1; scale: 1 1; } }
+.ch-porteurs { position: absolute; height: 0; pointer-events: none; will-change: transform, opacity; }
