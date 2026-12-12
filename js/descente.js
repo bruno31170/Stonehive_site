@@ -22,9 +22,8 @@
     return n.toLocaleString(langue).replace(/ /g, ' ');
   }
 
-  var demande = false;
+  var scene = window.STONEHIVE_SCENE; // (js/scene.js : l'horloge commune ; sans elle, la jauge garde son premier état)
   function mesurer() {
-    demande = false;
     var h = window.innerHeight;
     var total = document.documentElement.scrollHeight - h;
     // (le compte est bon dès que le trésor remplit l'écran, pas seulement tout en bas de la page)
@@ -44,12 +43,13 @@
     if (compteur) compteur.textContent = ecrire(nains(p));
     if (jauge) jauge.classList.toggle('visible', window.scrollY > h * 0.35);
   }
-  function demander() { if (!demande) { demande = true; requestAnimationFrame(mesurer); } }
-  window.addEventListener('scroll', demander, { passive: true });
-  window.addEventListener('resize', demander);
-  // (le choix de la langue change l'écriture des nombres : 1 250 ou 1,250)
-  new MutationObserver(demander).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  // (SITE14 : appelée par l'horloge commune à chaque image où la page a défilé ; une information, pas un mouvement : même avec « moins d'animations »)
   mesurer();
+  if (scene) {
+    var jaugeIci = scene.inscrire({ tour: function () { mesurer(); return false; }, defilement: true, toujours: true });
+    // (le choix de la langue change l'écriture des nombres : 1 250 ou 1,250)
+    new MutationObserver(jaugeIci.reveiller).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
 
   // les parties apparaissent en montant quand on y arrive
   if ('IntersectionObserver' in window) {
@@ -64,7 +64,7 @@
   var toile = document.querySelector('.neige');
   if (toile && toile.getContext && !moinsAnimer.matches) {
     var ctx = toile.getContext('2d');
-    var flocons = [], L = 0, H = 0, visible = true, avant = 0;
+    var flocons = [], L = 0, H = 0;
     var tailler = function () {
       L = toile.clientWidth; H = toile.clientHeight;
       toile.width = L; toile.height = H;
@@ -72,10 +72,9 @@
       flocons = [];
       for (var k = 0; k < nb; k++) flocons.push({ x: Math.random() * L, y: Math.random() * H, r: 0.8 + Math.random() * 2.1, v: 14 + Math.random() * 30, d: Math.random() * 6.28 });
     };
-    var tomber = function (t) {
-      if (!visible || moinsAnimer.matches) { avant = 0; if (moinsAnimer.matches) ctx.clearRect(0, 0, L, H); return; }
-      var dt = avant ? Math.min(0.05, (t - avant) / 1000) : 0;
-      avant = t;
+    // (SITE14 : une image de l'horloge commune, seulement quand le sommet est à l'écran)
+    var tomber = function (e) {
+      var dt = e.dt;
       ctx.clearRect(0, 0, L, H);
       ctx.fillStyle = '#eef3ff';
       for (var k = 0; k < flocons.length; k++) {
@@ -88,16 +87,11 @@
         if (ctx.globalAlpha <= 0) continue;
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
       }
-      requestAnimationFrame(tomber);
+      return true;
     };
     tailler();
     window.addEventListener('resize', tailler);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (v) {
-        var etait = visible; visible = v[0].isIntersecting;
-        if (visible && !etait) requestAnimationFrame(tomber);
-      }).observe(toile);
-    }
-    requestAnimationFrame(tomber);
+    if (scene) scene.inscrire({ tour: tomber, el: toile });
+    if (moinsAnimer.addEventListener) moinsAnimer.addEventListener('change', function () { if (moinsAnimer.matches) ctx.clearRect(0, 0, L, H); });
   }
 })();

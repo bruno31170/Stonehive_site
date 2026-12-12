@@ -12,9 +12,8 @@
   var nom = document.getElementById('roche-nom');
   var couches = Array.prototype.slice.call(document.querySelectorAll('.galerie[data-roche], .roches, .strate, .magma.mer'));
   if (!nom || !couches.length) return;
-  var demande = false, avant = null;
+  var avant = null;
   function dire() {
-    demande = false;
     var milieu = window.innerHeight / 2, cle = '';
     // (dans l'ordre de la page : la dernière couche qui contient le milieu de l'écran est celle du dessus de la pile)
     for (var k = 0; k < couches.length; k++) {
@@ -32,8 +31,7 @@
     nom.setAttribute('data-roche', cle);
     nom.textContent = textes['roche_' + cle] || '';
   }
-  function demander() { if (!demande) { demande = true; requestAnimationFrame(dire); } }
-  window.addEventListener('scroll', demander, { passive: true });
-  window.addEventListener('resize', demander);
   dire();
+  // (SITE14 : appelée par l'horloge commune à chaque image où la page a défilé ; une information : même avec « moins d'animations »)
+  if (window.STONEHIVE_SCENE) window.STONEHIVE_SCENE.inscrire({ tour: function () { dire(); return false; }, defilement: true, toujours: true });
 })();

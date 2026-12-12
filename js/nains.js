@@ -5,11 +5,14 @@
 // une ombre sous les pieds. Chaque <canvas class="nains" data-nains="N"> en reçoit N au plus (moins si la galerie est trop étroite).
 // Ils ne marchent que lorsque leur galerie est à l'écran ; immobiles si le visiteur demande moins d'animations.
 // SITE11 : sous la souris (ou le doigt, un instant), les nains proches s'arrêtent, se tournent vers elle et sautillent.
+// SITE14 : ils tournent sur l'horloge commune (js/scene.js) ; quand la page défile trop vite, js/poids.js les fait trébucher.
 (function () {
   'use strict';
   var moinsAnimer = window.matchMedia('(prefers-reduced-motion: reduce)');
   var T = 128, PAR_LIGNE = 8, NB = 24; // (la planche : 8 nains par ligne, 3 lignes)
   var SAUT = 0.125; // (la hauteur du saut, en part de case : HOP_HEIGHT du jeu)
+  var TREBUCHE = 0.6; // (s) : la durée d'un trébuchement (SITE14, déclenché par js/poids.js)
+  window.STONEHIVE_NAINS = window.STONEHIVE_NAINS || []; // (les galeries, pour js/poids.js)
   var planche = new Image();
   var prete = false, attente = [];
   planche.onload = function () { prete = true; attente.forEach(function (f) { f(); }); attente = []; };
@@ -23,7 +26,7 @@
     var ctx = toile.getContext('2d');
     var foule = toile.classList.contains('foule');
     var voulu = parseInt(toile.getAttribute('data-nains'), 10) || 10;
-    var nains = [], L = 0, H = 0, C = 64, R = 1, visible = false, avant = 0, tourne = false;
+    var nains = [], L = 0, H = 0, C = 64, R = 1, visible = false, horloge = null;
     var souris = null; // (SITE11 : où est la souris sur la galerie ; « fin » : l'heure où un toucher du doigt s'oublie)
     function viser(e) {
       var r = toile.getBoundingClientRect();
@@ -53,7 +56,8 @@
           v: marche ? (1.1 + Math.random() * 0.9) * (Math.random() < 0.5 ? -1 : 1) : 0, // (en cases par seconde)
           gauche: Math.random() < 0.5,
           p: Math.random(), // (où il en est de son pas)
-          fete: foule && !marche ? Math.random() * 6.28 : -1
+          fete: foule && !marche ? Math.random() * 6.28 : -1,
+          tr: -1, repos: 0 // (SITE14 : où il en est d'un trébuchement, de 0 à 1 ; -1 : il marche droit)
         });
       }
       // mélangés, pour que deux voisins n'aient pas le même dessin
@@ -73,8 +77,15 @@
       if (souris && souris.fin && maintenant > souris.fin) souris = null;
       for (var k = 0; k < nains.length; k++) {
         var n = nains[k];
-        var bond = 0;
-        if (souris && dt && Math.abs(n.x + C / 2 - souris.x) < C * 1.7) {
+        var bond = 0, penche = 0;
+        if (n.repos > 0) n.repos -= dt;
+        if (n.tr >= 0 && dt) {
+          // SITE14 : il trébuche (la page a bougé trop vite) : un pas raté, penché en avant sans avancer, puis un petit saut pour se rattraper
+          n.tr += dt / TREBUCHE;
+          if (n.tr >= 1) { n.tr = -1; n.repos = 1 + Math.random(); }
+          else if (n.tr < 0.55) penche = Math.sin(n.tr / 0.55 * Math.PI) * 0.42;
+          else bond = Math.sin((n.tr - 0.55) / 0.45 * Math.PI) * SAUT * C * 2;
+        } else if (souris && dt && Math.abs(n.x + C / 2 - souris.x) < C * 1.7) {
           // la souris est là : il s'arrête, la regarde et sautille (chacun à son rythme)
           n.gauche = souris.x < n.x + C / 2;
           bond = Math.abs(Math.sin(maintenant / 1000 * 8 + k * 1.7)) * SAUT * C * 1.6;
@@ -101,21 +112,35 @@
         ctx.fill();
         var sx = (n.d % PAR_LIGNE) * T, sy = Math.floor(n.d / PAR_LIGNE) * T;
         var yy = Math.round((y - bond) * R) / R;
-        if (n.gauche) {
+        if (penche) {
+          // (penché autour de ses pieds, vers où il allait)
+          ctx.save(); ctx.translate(x + C / 2, yy + C); ctx.rotate(n.gauche ? -penche : penche);
+          if (n.gauche) ctx.scale(-1, 1);
+          ctx.drawImage(planche, sx, sy, T, T, -C / 2, -C, C, C);
+          ctx.restore();
+        } else if (n.gauche) {
           ctx.save(); ctx.translate(x + C, yy); ctx.scale(-1, 1);
           ctx.drawImage(planche, sx, sy, T, T, 0, 0, C, C);
           ctx.restore();
         } else ctx.drawImage(planche, sx, sy, T, T, x, yy, C, C);
       }
     }
-    function tour(t) {
-      if (!visible || moinsAnimer.matches) { tourne = false; avant = 0; return; }
-      var dt = avant ? Math.min(0.05, (t - avant) / 1000) : 0;
-      avant = t;
-      peindre(dt);
-      requestAnimationFrame(tour);
+    // SITE14 : une image de l'horloge commune (js/scene.js) ; elle ne nous appelle que si la galerie est à l'écran
+    function tour(e) {
+      if (!visible || moinsAnimer.matches || !prete || largeur < 0) return false;
+      peindre(e.dt);
+      return true;
     }
-    function lancer() { if (!tourne && visible && !moinsAnimer.matches && prete) { tourne = true; requestAnimationFrame(tour); } }
+    function lancer() { if (horloge && visible && prete) horloge.reveiller(); }
+    // SITE14 : la page a bougé trop vite (js/poids.js) : chaque nain qui marche a cette chance-là, sur cette image, de trébucher
+    function secouer(chance) {
+      if (foule || !visible) return;
+      for (var k = 0; k < nains.length; k++) {
+        var n = nains[k];
+        if (n.v && n.tr < 0 && n.repos <= 0 && Math.random() < chance) n.tr = 0;
+      }
+    }
+    if (!foule) window.STONEHIVE_NAINS.push({ secouer: secouer });
 
     var largeur = -1;
     function pret() { tailler(); largeur = L; lancer(); }
@@ -126,6 +151,7 @@
         if (visible) charger(function () { if (largeur < 0) pret(); else lancer(); });
       }, { rootMargin: '200px 0px' }).observe(toile);
     } else charger(pret);
+    if (window.STONEHIVE_SCENE) horloge = window.STONEHIVE_SCENE.inscrire({ tour: tour, el: toile, marge: '200px' });
     if (moinsAnimer.addEventListener) moinsAnimer.addEventListener('change', function () { lancer(); peindre(0); });
   }
 

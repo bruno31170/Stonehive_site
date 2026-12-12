@@ -1,0 +1,16 @@
+/* SITE14 — la page a du poids (js/poids.js) : ce qui pend se balance quand on défile vite, puis se calme.
+   js/poids.js pose --balance (en degrés) sur chaque objet suspendu (classe .pend). On n'y touche que par « rotate » ou
+   « translate », qui s'ajoutent à « transform » : le balancement au survol de SITE11 (style/survol.css) continue de jouer par-dessus.
+   Chacun sur son calque (will-change), pour que le navigateur n'ait rien à repeindre. Rien avec « moins d'animations ». */
+@property --balance { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* les enseignes, pendues au haut de leurs chaînes (le même point d'accroche que le survol) */
+  .enseigne.pend { transform-origin: 50% -62px; rotate: calc(var(--balance) * 1deg); will-change: transform; }
+  /* les cadres des grandes images, à peine (autour de leur milieu, comme le survol) */
+  .point-image.pend { rotate: calc(var(--balance) * 1deg); will-change: transform; }
+  /* la plaque du compteur, clouée sur la jauge par son bord gauche */
+  .compteur.pend { rotate: calc(var(--balance) * 1deg); will-change: transform; }
+  /* les lueurs des torches : la flamme penche, sa lumière glisse d'un côté puis de l'autre (10° ≈ un quart de sa largeur) */
+  .lueur.pend { translate: calc(var(--balance) * 2.4%) calc(var(--balance) * var(--balance) * -0.06%); }
+}
