@@ -13,7 +13,8 @@
   var PHRASE = 1100;      // (ms) : la phrase entière, au plus (1,2 s avec le rangement)
   var LETTRE = 190;       // (ms) : le temps qu'une lettre met à se creuser (le même est écrit dans style/gravure.css)
   var PAS = 90;           // (ms) : d'une lettre à la suivante, au plus (« 10 000 nains » prend son temps ; une longue phrase va plus vite)
-  var VITE = 1000;        // (px/s) : au-delà de cette vitesse de défilement, l'arrivée est sautée
+  var VITE = 1000;        // (px/s) : au-delà de cette vitesse de défilement, la gravure attend que le visiteur se pose
+  var CALME = 250;        // (px/s) : en dessous, il s'est posé
   var LIGNE = '-14%';     // la phrase est « arrivée » quand elle passe cette ligne, comptée depuis le bas de l'écran
   var GRAIN = 20;         // (ms) : un grain de poussière toutes les 20 ms sous la lettre en cours
   var POUSSIERE = ['#efe4cc', '#cdbfa8', '#a8977e', '#8a8f97', '#6f675c'];
@@ -22,7 +23,7 @@
   var PHRASES = [
     { bloc: '.accroche', morceaux: '.accroche > span' },
     { bloc: '.resume p:first-child', morceaux: '.resume p:first-child' },
-    { bloc: '.fin-compte', morceaux: '.fin-compte > b, .fin-compte > span' },
+    { bloc: '.fin-compte', morceaux: '.fin-compte > b, .fin-compte > span', haut: 0.55 },
     { bloc: '.fin-accroche', morceaux: '.fin-accroche' }
   ];
 
@@ -116,13 +117,26 @@
   }
   abonne = scene.inscrire({ tour: tour });
 
+  // la page file (molette, clic sur un palier), ou la phrase est très grande : on attend que le visiteur se pose et qu'elle soit
+  // montée assez haut (« haut », en part de l'écran) pour être vue, puis on grave. Sortie par le haut : c'est fini ; par le bas : on reguettera.
+  function patienter(p) {
+    p.attend = true;
+    var essai = setInterval(function () {
+      var r = p.bloc.getBoundingClientRect(), h = window.innerHeight;
+      if (r.bottom < 0) { clearInterval(essai); p.attend = false; finir(p); return; }
+      if (r.top > h) { clearInterval(essai); p.attend = false; return; }
+      if (Math.abs(scene.etat.v) > CALME || (p.haut && r.top > h * p.haut && r.bottom > h)) return;
+      clearInterval(essai); p.attend = false; graver(p);
+    }, 120);
+  }
+
   // la phrase arrive. Tout en haut de la page, on attend que la porte soit ouverte et la fenêtre « site en construction » fermée.
   var guet = new IntersectionObserver(function (vues) {
     vues.forEach(function (vue) {
       var p = vue.target._gravure;
       if (!p || p.fini || p.parti || p.attend) return;
       if (!vue.isIntersecting) { if (vue.boundingClientRect.bottom < 0) finir(p); return; }
-      if (Math.abs(scene.etat.v) > VITE) { finir(p); return; }
+      if (Math.abs(scene.etat.v) > VITE || p.haut) { patienter(p); return; }
       var fenetre = document.querySelector('dialog.chantier[open]');
       if (fenetre) { p.attend = true; fenetre.addEventListener('close', function () { setTimeout(function () { p.attend = false; graver(p); }, 260); }, { once: true }); return; }
       if (document.documentElement.classList.contains('porte-fermee')) { p.attend = true; setTimeout(function () { p.attend = false; graver(p); }, 700); return; }
@@ -133,7 +147,7 @@
   PHRASES.forEach(function (def) {
     var bloc = document.querySelector(def.bloc);
     if (!bloc) return;
-    var p = { bloc: bloc, morceaux: Array.prototype.slice.call(document.querySelectorAll(def.morceaux)) };
+    var p = { bloc: bloc, haut: def.haut || 0, morceaux: Array.prototype.slice.call(document.querySelectorAll(def.morceaux)) };
     p.morceaux.forEach(function (m) { decouper(m); redecoupe.observe(m, { childList: true }); });
     bloc._gravure = p;
     bloc.classList.add('a-graver');
