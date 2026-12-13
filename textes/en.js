@@ -210,7 +210,7 @@ window.STONEHIVE_TEXTES.en = {
   // the “What's next” page (suite.html): what the creator is preparing after launch
   voies_suite: 'What’s next',
   suite_page_titre: 'Stonehive — What’s next',
-  suite_page_description: 'What I am preparing after Stonehive comes out: in the next version, mods that add new things to the game.',
+  suite_page_description: 'What I am preparing after Stonehive comes out: mods that add new things to the game, and an idea on trial, visiting your fortress in 3D.',
   suite_accroche: 'What I am preparing after the game comes out.',
   suite_mods_titre: 'Mods that add',
   suite_mods_1: 'At launch, a mod can already change almost everything that exists: settings, colours, texts, drawings, sounds.',
@@ -218,4 +218,9 @@ window.STONEHIVE_TEXTES.en = {
   suite_mods_3: 'It will be a free update.',
   suite_date: 'I give no date: I would rather ship a solid version than make a promise.',
   suite_lien_mods: 'What a mod can already do',
+  suite_visite_titre: 'Visit your fortress in 3D',
+  suite_visite_1: 'An idea I want to explore after launch: go down into your fortress and walk around it, as if you were there.',
+  suite_visite_2: 'Walls, floors and scenery would turn 3D; dwarves, animals and furniture would stay drawn in 2D, so the game stays smooth even with thousands of dwarves.',
+  suite_visite_3: 'It would be a visit: you watch the fortress you built come alive, with no change to the rules of the game.',
+  suite_visite_note: 'It is an idea, not a promise yet: I will start with a trial, to see whether the result is good enough.',
 };
