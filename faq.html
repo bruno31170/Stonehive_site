@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- La page « Questions fréquentes » : une question par parchemin. Même allure que la page des moddeurs (style/mods.css), mêmes textes en deux langues (textes/fr.js et textes/en.js, clés « faq_ ») ; ce qui n'est pas décidé (prix, date, configuration) est dit « pas encore annoncé ». -->
+<html lang="fr" data-titre="faq_page_titre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stonehive — Questions fréquentes</title>
+  <meta name="description" data-t-content="faq_page_description" content="Les questions fréquentes sur Stonehive : sur quoi il tourne, les langues, la démo, les mods, la suite, et comment signaler un bug.">
+  <meta name="theme-color" content="#0d0b0a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Stonehive">
+  <meta property="og:title" data-t-content="faq_page_titre" content="Stonehive — Questions fréquentes">
+  <meta property="og:description" data-t-content="faq_page_description" content="Les questions fréquentes sur Stonehive : sur quoi il tourne, les langues, la démo, les mods, la suite, et comment signaler un bug.">
+  <meta property="og:url" content="https://stonehivegame.com/faq.html">
+  <meta property="og:image" content="https://stonehivegame.com/images/apercu.jpg">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icone-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icone-192.png">
+  <link rel="apple-touch-icon" href="images/icone-180.png">
+  <link rel="stylesheet" href="style/couleurs.css">
+  <link rel="stylesheet" href="style/page.css">
+  <link rel="stylesheet" href="style/voies.css?v=2">
+  <link rel="stylesheet" href="style/porte.css">
+  <script>try { if (sessionStorage.getItem('stonehive-porte')) document.documentElement.className += ' porte-fermee porte-sans'; } catch (e) {}</script>
+  <link rel="stylesheet" href="style/mods.css?v=5">
+</head>
+<body class="page-mods">
+
+  <div class="mods-haut">
+    <nav class="langues" data-t-aria="langue_choix">
+      <button type="button" class="plaque" data-langue="fr" data-t-aria="langue_fr" lang="fr">FR</button>
+      <button type="button" class="plaque" data-langue="en" data-t-aria="langue_en" lang="en">EN</button>
+    </nav>
+  </div>
+
+  <header class="mods-entete">
+    <a href="index.html"><img class="mods-logo" src="images/logo.webp" width="960" height="288" data-t-alt="entree_logo_alt" alt=""></a>
+    <h1 data-t="faq_titre"></h1>
+    <p class="mods-accroche" data-t="faq_accroche"></p>
+  </header>
+
+  <!-- La même barre que sur les autres pages (style/voies.css) -->
+  <nav class="voies bois" data-t-aria="voies_nom">
+    <a class="plaque" href="index.html" data-t="voies_presentation"></a>
+    <a class="plaque" href="mods.html" data-t="pied_mods"></a>
+    <a class="plaque" href="suite.html" data-t="voies_suite"></a>
+    <a class="plaque" href="presse.html" data-t="voies_presse"></a>
+    <span class="plaque on" aria-current="page" data-t="voies_faq"></span>
+  </nav>
+
+  <main class="mods-corps">
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="q-systemes">
+      <h2 id="q-systemes" data-t="faq_systemes_q"></h2>
+      <p data-t="faq_systemes_r"></p>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="q-config">
+      <h2 id="q-config" data-t="faq_config_q"></h2>
+      <p data-t="faq_config_r"></p>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="q-langues">
+      <h2 id="q-langues" data-t="faq_langues_q"></h2>
+      <p data-t="faq_langues_r"></p>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="q-joueurs">
+      <h2 id="q-joueurs" data-t="faq_joueurs_q"></h2>
+      <p data-t="faq_joueurs_r"></p>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="q-sortie">
+      <h2 id="q-sortie" data-t="faq_sortie_q"></h2>
+      <p data-t="faq_sortie_r"></p>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="q-demo">
+      <h2 id="q-demo" data-t="faq_demo_q"></h2>
+      <p data-t="faq_demo_r"></p>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="q-mods">
+      <h2 id="q-mods" data-t="faq_mods_q"></h2>
+      <p data-t="faq_mods_r"></p>
+      <p class="mods-bouton"><a class="plaque" href="mods.html" data-t="faq_mods_lien"></a></p>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="q-suite">
+      <h2 id="q-suite" data-t="faq_suite_q"></h2>
+      <p data-t="faq_suite_r"></p>
+      <p class="mods-bouton"><a class="plaque" href="suite.html" data-t="voies_suite"></a></p>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="q-bug">
+      <h2 id="q-bug" data-t="faq_bug_q"></h2>
+      <p data-t="faq_bug_r"></p>
+      <p class="mods-bouton"><a class="plaque" href="mailto:contact@stonehivegame.com">contact@stonehivegame.com</a></p>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="q-fabrique">
+      <h2 id="q-fabrique" data-t="faq_fabrique_q"></h2>
+      <!-- les mots de la page d'accueil (« Comment ce jeu est fait »), mêmes clés -->
+      <p data-t="fabrique_1"></p>
+      <p data-t="fabrique_2"></p>
+      <p data-t="fabrique_3"></p>
+      <p class="mods-bouton"><a class="plaque" href="index.html#archives" data-t="faq_fabrique_lien"></a></p>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="q-contact">
+      <h2 id="q-contact" data-t="faq_contact_q"></h2>
+      <p data-t="faq_contact_r"></p>
+      <p class="mods-bouton"><a class="plaque" href="mailto:contact@stonehivegame.com">contact@stonehivegame.com</a></p>
+    </section>
+  </main>
+
+  <footer class="pied bois">
+    <ul class="liens" data-t-aria="pied_liens">
+      <li><a href="index.html" data-t="mods_retour"></a></li>
+      <li><a href="presse.html" data-t="pied_presse"></a></li>
+      <li><a href="faq.html" data-t="pied_faq"></a></li>
+      <li><span data-t="pied_contact"></span> <a href="mailto:contact@stonehivegame.com">contact@stonehivegame.com</a></li>
+    </ul>
+    <p class="titre-jeu" data-t="pied_titre"></p>
+  </footer>
+
+  <script src="textes/fr.js"></script>
+  <script src="textes/en.js"></script>
+  <script src="js/liens.js"></script>
+  <script src="js/langue.js"></script>
+  <script src="js/porte.js?v=3"></script>
+</body>
+</html>

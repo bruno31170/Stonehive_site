@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="style/voies.css?v=2">
   <link rel="stylesheet" href="style/porte.css">
   <script>try { if (sessionStorage.getItem('stonehive-porte')) document.documentElement.className += ' porte-fermee porte-sans'; } catch (e) {}</script>
-  <link rel="stylesheet" href="style/mods.css?v=4">
+  <link rel="stylesheet" href="style/mods.css?v=5">
 </head>
 <body class="page-mods">
 
@@ -45,6 +45,8 @@
     <a class="plaque" href="index.html" data-t="voies_presentation"></a>
     <span class="plaque on" aria-current="page" data-t="pied_mods"></span>
     <a class="plaque" href="suite.html" data-t="voies_suite"></a>
+    <a class="plaque" href="presse.html" data-t="voies_presse"></a>
+    <a class="plaque" href="faq.html" data-t="voies_faq"></a>
   </nav>
 
   <main class="mods-corps">
@@ -116,8 +118,11 @@
   </main>
 
   <footer class="pied bois">
-    <ul class="liens">
+    <ul class="liens" data-t-aria="pied_liens">
       <li><a href="index.html" data-t="mods_retour"></a></li>
+      <li><a href="presse.html" data-t="pied_presse"></a></li>
+      <li><a href="faq.html" data-t="pied_faq"></a></li>
+      <li><span data-t="pied_contact"></span> <a href="mailto:contact@stonehivegame.com">contact@stonehivegame.com</a></li>
     </ul>
     <p class="titre-jeu" data-t="pied_titre"></p>
   </footer>
@@ -126,6 +131,6 @@
   <script src="textes/en.js"></script>
   <script src="js/liens.js"></script>
   <script src="js/langue.js"></script>
-  <script src="js/porte.js?v=2"></script>
+  <script src="js/porte.js?v=3"></script>
 </body>
 </html>

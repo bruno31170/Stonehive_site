@@ -38,3 +38,21 @@
   .mods-accroche { font-size: 18px; }
   .mods-code { font-size: 13px; }
 }
+
+/* SITE22 — les pages « Presse et vidéastes » (presse.html) et « Questions fréquentes » (faq.html), sur les mêmes parchemins */
+/* un lien dans le texte d'un parchemin : à l'encre, souligné */
+.mods-bloc a:not(.plaque) { color: var(--encre); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.mods-bloc a:not(.plaque):hover { color: var(--bois-sombre); }
+.mods-bloc h3 { font-size: 16px; letter-spacing: 0.04em; color: var(--encre-pale); margin: 18px 0 6px; }
+.mods-bloc h2 + h3 { margin-top: 4px; }
+/* la fiche du jeu : le nom à gauche, la valeur à droite ; l'un sous l'autre sur un téléphone */
+.fiche-jeu { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 20px; margin: 0; }
+.fiche-jeu dt { font-weight: 700; }
+.fiche-jeu dd { margin: 0; overflow-wrap: anywhere; }
+/* le logo à télécharger, montré sur une planche sombre (il est fait pour un fond sombre) */
+.presse-logo { width: min(480px, 100%); margin: 6px auto 0; padding: 14px; background: var(--bg); border-radius: var(--arrondi-2); box-sizing: content-box; max-width: calc(100% - 28px); }
+@media (max-width: 560px) {
+  .fiche-jeu { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .fiche-jeu dd { margin-bottom: 8px; }
+  .mods-bouton .plaque { overflow-wrap: anywhere; }
+}

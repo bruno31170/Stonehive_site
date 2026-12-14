@@ -21,7 +21,7 @@
 
   if (calme) return;
   document.addEventListener('click', function (e) {
-    var lien = e.target.closest && e.target.closest('a[href="mods.html"], a[href="index.html"], a[href="suite.html"]');
+    var lien = e.target.closest && e.target.closest('a[href="mods.html"], a[href="index.html"], a[href="suite.html"], a[href="presse.html"], a[href="faq.html"]');
     if (!lien || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     try { sessionStorage.setItem(CLE, '1'); } catch (err) { /* stockage refusé : la porte se ferme, la page arrive ouverte */ }

@@ -1,0 +1,134 @@
+<!doctype html>
+<!-- La page « Presse et vidéastes » : le jeu en quelques mots, sa fiche, son logo, et comment demander une clé. Même allure que la page des moddeurs (style/mods.css), mêmes textes en deux langues (textes/fr.js et textes/en.js, clés « presse_ ») ; rien n'y est affirmé qui ne soit écrit ailleurs (site, textes de la page Steam). -->
+<html lang="fr" data-titre="presse_page_titre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stonehive — Presse et vidéastes</title>
+  <meta name="description" data-t-content="presse_page_description" content="Pour parler de Stonehive : le jeu en quelques mots, sa fiche, son logo, et comment demander une clé gratuite.">
+  <meta name="theme-color" content="#0d0b0a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Stonehive">
+  <meta property="og:title" data-t-content="presse_page_titre" content="Stonehive — Presse et vidéastes">
+  <meta property="og:description" data-t-content="presse_page_description" content="Pour parler de Stonehive : le jeu en quelques mots, sa fiche, son logo, et comment demander une clé gratuite.">
+  <meta property="og:url" content="https://stonehivegame.com/presse.html">
+  <meta property="og:image" content="https://stonehivegame.com/images/apercu.jpg">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icone-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icone-192.png">
+  <link rel="apple-touch-icon" href="images/icone-180.png">
+  <link rel="stylesheet" href="style/couleurs.css">
+  <link rel="stylesheet" href="style/page.css">
+  <link rel="stylesheet" href="style/voies.css?v=2">
+  <link rel="stylesheet" href="style/porte.css">
+  <script>try { if (sessionStorage.getItem('stonehive-porte')) document.documentElement.className += ' porte-fermee porte-sans'; } catch (e) {}</script>
+  <link rel="stylesheet" href="style/mods.css?v=5">
+</head>
+<body class="page-mods">
+
+  <div class="mods-haut">
+    <nav class="langues" data-t-aria="langue_choix">
+      <button type="button" class="plaque" data-langue="fr" data-t-aria="langue_fr" lang="fr">FR</button>
+      <button type="button" class="plaque" data-langue="en" data-t-aria="langue_en" lang="en">EN</button>
+    </nav>
+  </div>
+
+  <header class="mods-entete">
+    <a href="index.html"><img class="mods-logo" src="images/logo.webp" width="960" height="288" data-t-alt="entree_logo_alt" alt=""></a>
+    <h1 data-t="presse_titre"></h1>
+    <p class="mods-accroche" data-t="presse_accroche"></p>
+  </header>
+
+  <!-- La même barre que sur les autres pages (style/voies.css) -->
+  <nav class="voies bois" data-t-aria="voies_nom">
+    <a class="plaque" href="index.html" data-t="voies_presentation"></a>
+    <a class="plaque" href="mods.html" data-t="pied_mods"></a>
+    <a class="plaque" href="suite.html" data-t="voies_suite"></a>
+    <span class="plaque on" aria-current="page" data-t="voies_presse"></span>
+    <a class="plaque" href="faq.html" data-t="voies_faq"></a>
+  </nav>
+
+  <main class="mods-corps">
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="p-mots">
+      <h2 id="p-mots" data-t="presse_mots_titre"></h2>
+      <h3 data-t="presse_accroche_titre"></h3>
+      <p><span data-t="accroche_1"></span> <span data-t="accroche_2"></span></p>
+      <h3 data-t="presse_phrase_titre"></h3>
+      <p data-t="presse_phrase"></p>
+      <h3 data-t="presse_lignes_titre"></h3>
+      <p class="presse-lignes"><span data-t="resume_1"></span><br><span data-t="resume_2"></span><br><span data-t="resume_3"></span></p>
+      <h3 data-t="presse_paragraphe_titre"></h3>
+      <p data-t="presse_paragraphe"></p>
+      <h3 data-t="presse_points_titre"></h3>
+      <ul>
+        <li data-t="presse_point_1"></li>
+        <li data-t="presse_point_2"></li>
+        <li data-t="presse_point_3"></li>
+        <li data-t="presse_point_4"></li>
+        <li data-t="presse_point_5"></li>
+        <li data-t="presse_point_6"></li>
+        <li data-t="presse_point_7"></li>
+        <li data-t="presse_point_8"></li>
+      </ul>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="p-fiche">
+      <h2 id="p-fiche" data-t="presse_fiche_titre"></h2>
+      <dl class="fiche-jeu">
+        <dt data-t="presse_fiche_nom"></dt><dd data-t="entree_titre"></dd>
+        <dt data-t="presse_fiche_genre"></dt><dd data-t="presse_fiche_genre_texte"></dd>
+        <dt data-t="presse_fiche_systemes"></dt><dd data-t="presse_fiche_systemes_texte"></dd>
+        <dt data-t="presse_fiche_langues"></dt><dd data-t="presse_fiche_langues_texte"></dd>
+        <dt data-t="presse_fiche_joueurs"></dt><dd data-t="pied_joueurs"></dd>
+        <dt data-t="presse_fiche_developpeur"></dt><dd data-t="presse_fiche_developpeur_texte"></dd>
+        <dt data-t="presse_fiche_demo"></dt><dd data-t="presse_fiche_demo_texte"></dd>
+        <dt data-t="presse_fiche_sortie"></dt><dd data-t="presse_fiche_sortie_texte"></dd>
+        <dt data-t="presse_fiche_prix"></dt><dd data-t="presse_fiche_prix_texte"></dd>
+        <dt data-t="presse_fiche_fabrication"></dt><dd><span data-t="presse_fiche_fabrication_texte"></span> <a href="index.html#archives" data-t="presse_fiche_fabrication_lien"></a></dd>
+        <dt data-t="presse_fiche_site"></dt><dd><a href="https://stonehivegame.com/">stonehivegame.com</a></dd>
+        <dt data-t="presse_fiche_contact"></dt><dd><a href="mailto:contact@stonehivegame.com">contact@stonehivegame.com</a></dd>
+      </dl>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="p-logo">
+      <h2 id="p-logo" data-t="presse_logo_titre"></h2>
+      <p data-t="presse_logo_texte"></p>
+      <img class="presse-logo" src="images/logo.webp" width="960" height="288" loading="lazy" data-t-alt="presse_logo_alt" alt="">
+      <p class="mods-bouton"><a class="plaque" href="images/presse/stonehive-logo.png" download="stonehive-logo.png" type="image/png" data-t="presse_logo_lien"></a></p>
+    </section>
+
+    <!-- Les captures et la bande-annonce : refaites après le test du jeu par le créateur ; d'ici là, « à venir », sans image -->
+    <section class="mods-bloc page-parchemin" aria-labelledby="p-images">
+      <h2 id="p-images" data-t="presse_images_titre"></h2>
+      <p class="mods-note" data-t="presse_images_texte"></p>
+    </section>
+
+    <section class="mods-bloc page-parchemin" aria-labelledby="p-cle">
+      <h2 id="p-cle" data-t="presse_cle_titre"></h2>
+      <p data-t="presse_cle_1"></p>
+      <p class="mods-bouton"><a class="plaque" href="mailto:contact@stonehivegame.com">contact@stonehivegame.com</a></p>
+      <p data-t="presse_cle_2"></p>
+      <p data-t="presse_cle_3"></p>
+      <p class="mods-note" data-t="presse_cle_4"></p>
+    </section>
+
+  </main>
+
+  <footer class="pied bois">
+    <ul class="liens" data-t-aria="pied_liens">
+      <li><a href="index.html" data-t="mods_retour"></a></li>
+      <li><a href="presse.html" data-t="pied_presse"></a></li>
+      <li><a href="faq.html" data-t="pied_faq"></a></li>
+      <li><span data-t="pied_contact"></span> <a href="mailto:contact@stonehivegame.com">contact@stonehivegame.com</a></li>
+    </ul>
+    <p class="titre-jeu" data-t="pied_titre"></p>
+  </footer>
+
+  <script src="textes/fr.js"></script>
+  <script src="textes/en.js"></script>
+  <script src="js/liens.js"></script>
+  <script src="js/langue.js"></script>
+  <script src="js/porte.js?v=3"></script>
+</body>
+</html>

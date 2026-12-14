@@ -1,5 +1,5 @@
-/* La barre des trois parties du site : « Présentation » (index.html), « Pour les moddeurs » (mods.html) et « La suite » (suite.html).
-   Une poutre de bois cerclée de fer, trois plaques : celle de la page où l'on est est en parchemin (.plaque.on).
+/* La barre des parties du site : « Présentation » (index.html), « Pour les moddeurs » (mods.html), « La suite » (suite.html),
+   « Presse » (presse.html) et « Questions » (faq.html). Une poutre de bois cerclée de fer, une plaque par page : celle de la page où l'on est est en parchemin (.plaque.on).
    Sur un téléphone, les plaques passent sur deux rangs quand elles ne tiennent pas sur un seul. */
 .voies { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 18px;
   padding: 10px 16px; border-top: 3px solid var(--fer-sombre); border-bottom: 3px solid var(--fer-sombre);
