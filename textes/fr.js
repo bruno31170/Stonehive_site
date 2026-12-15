@@ -165,6 +165,12 @@ window.STONEHIVE_TEXTES.fr = {
   chantier_texte: 'Ce site est encore en cours de construction : des remaniements sont possibles.',
   chantier_ok: 'OK',
 
+  // SITE29 — la bande-annonce : le bouton sous la montagne et sa fenêtre (js/bande-annonce.js), éteints tant que js/liens.js ne les allume pas
+  bande_annonce_voir: 'Voir la bande-annonce',
+  bande_annonce_titre: 'Bande-annonce',
+  bande_annonce_video: 'La bande-annonce de Stonehive',
+  bande_annonce_fermer: 'Fermer',
+
   // la page des moddeurs (mods.html) et son lien au pied de la page principale
   pied_mods: 'Pour les moddeurs',
   voies_nom: 'Les parties du site',

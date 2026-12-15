@@ -165,6 +165,12 @@ window.STONEHIVE_TEXTES.en = {
   chantier_texte: 'This site is still under construction: things may change.',
   chantier_ok: 'OK',
 
+  // SITE29 — the trailer: the button under the mountain and its window (js/bande-annonce.js), switched off until js/liens.js turns them on
+  bande_annonce_voir: 'Watch the trailer',
+  bande_annonce_titre: 'Trailer',
+  bande_annonce_video: 'The Stonehive trailer',
+  bande_annonce_fermer: 'Close',
+
   // the modders page (mods.html) and its link in the footer of the main page
   pied_mods: 'For modders',
   voies_nom: 'Site sections',

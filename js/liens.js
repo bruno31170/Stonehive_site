@@ -3,4 +3,7 @@
 window.STONEHIVE_LIENS = {
   steam: '',
   itch: '',
+  // SITE29 — le bouton « Voir la bande-annonce », sous la montagne : false = éteint (le bouton n'apparaît pas du tout).
+  // Le jour où la bande-annonce est posée dans video/bande-annonce/ (voir js/bande-annonce.js) : mettre true.
+  bande_annonce: false,
 };

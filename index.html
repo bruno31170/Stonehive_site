@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="style/or.css">
   <link rel="stylesheet" href="style/coulee.css">
   <link rel="stylesheet" href="style/chantier.css">
+  <link rel="stylesheet" href="style/bande-annonce.css">
   <link rel="stylesheet" href="style/voies.css?v=2">
   <link rel="stylesheet" href="style/porte.css">
   <script>try { if (sessionStorage.getItem('stonehive-porte')) document.documentElement.className += ' porte-fermee porte-sans'; } catch (e) {}</script>
@@ -114,6 +115,8 @@
     <div class="sommet-bas">
       <p class="accroche"><span data-t="accroche_1"></span> <span data-t="accroche_2"></span></p>
       <p class="steam-petit" data-t="steam_avenir"></p>
+      <!-- SITE29 : la bande-annonce (js/bande-annonce.js). Cachée tant que « bande_annonce » vaut false dans js/liens.js ; sans JavaScript aussi -->
+      <button type="button" class="plaque voir-bande-annonce" data-bande-annonce hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-t="bande_annonce_voir"></span></button>
       <a class="descendre" href="#salles"><span data-t="descendre"></span><i></i></a>
     </div>
   </header>
@@ -407,6 +410,15 @@
     <form method="dialog"><button type="submit" class="plaque chantier-ok" data-t="chantier_ok" autofocus></button></form>
   </dialog>
 
+  <!-- SITE29 : la fenêtre de la bande-annonce, ouverte par le bouton sous la montagne (js/bande-annonce.js). La vidéo n'est demandée qu'à l'ouverture -->
+  <dialog class="bande-annonce bois rivets" aria-labelledby="bande-annonce-titre">
+    <div class="bande-annonce-page page-parchemin">
+      <h2 id="bande-annonce-titre" class="bande-annonce-titre" data-t="bande_annonce_titre"></h2>
+      <div class="bande-annonce-ecran"><video controls playsinline preload="none" width="1920" height="1080" data-t-aria="bande_annonce_video"></video></div>
+    </div>
+    <form method="dialog"><button type="submit" class="plaque bande-annonce-fermer" data-t="bande_annonce_fermer"></button></form>
+  </dialog>
+
   <script src="textes/fr.js"></script>
   <script src="textes/en.js"></script>
   <script src="js/liens.js"></script>
@@ -432,5 +444,6 @@
   <script src="js/or.js"></script>
   <script src="js/coulee.js"></script>
   <script src="js/chantier.js"></script>
+  <script src="js/bande-annonce.js"></script>
 </body>
 </html>
